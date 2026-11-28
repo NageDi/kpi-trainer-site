@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ПрофНавигатор — обучение и KPI</title>
+<meta name="description" content="Учебный макет для подготовки к KPI-тестированию: тренажёр, демонстрационный тест и пример расчёта.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Unbounded:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d2227;--bg2:#153137;--ink:#ecebe4;--mut:#a6bcb7;--cu:#88ae9d;--amb:#a6c9b8;--hi:#d9f0e4;--line:rgba(236,235,228,.13);--glass:rgba(16,38,43,.72);--ok:#8fbf6a;--bad:#e05a3a;--glow:rgba(166,201,184,.22);--ease:cubic-bezier(.2,.7,.2,1)}
+[data-theme=light]{--bg:#ecebe4;--bg2:#dfe6e0;--ink:#193e48;--mut:#536b68;--cu:#285e58;--amb:#346e63;--hi:#10363f;--line:rgba(25,62,72,.15);--glass:rgba(236,235,228,.86);--ok:#4d7f2a;--bad:#b73a1c;--glow:rgba(52,110,99,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:'Onest',sans-serif;font-size:17px;line-height:1.55;transition:background .5s,color .5s;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:'Unbounded',sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:.2;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--amb);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,48px);backdrop-filter:blur(12px);background:linear-gradient(var(--glass),transparent)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:600;font-size:14px;letter-spacing:.02em}
+.brand-mark{width:36px;height:36px;object-fit:cover;border-radius:6px;transition:transform .6s var(--ease)}
+.logo:hover .brand-mark{transform:rotate(-12deg) scale(1.08)}
+nav{display:flex;gap:4px;font-size:14px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px}
+nav a{color:var(--mut);padding:8px 14px;border-radius:999px;transition:color .25s,background .25s}
+nav a:hover{color:var(--ink)}
+nav a.on{background:var(--cu);color:#10262b}
+.hr{display:flex;gap:12px;align-items:center}
+.tg{padding:12px 22px;background:var(--cu);color:#10262b;font-weight:600;font-size:14px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;transition:background .3s,transform .4s var(--ease),box-shadow .4s}
+.tg:hover{background:var(--amb);box-shadow:0 10px 30px -10px var(--glow)}
+[data-theme=light] .tg{color:#fff}
+.tg .arr{transition:transform .4s var(--ease)}.tg:hover .arr{transform:translateX(4px)}
+.th{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .3s,transform .4s var(--ease)}
+.th:hover{border-color:var(--amb);transform:rotate(18deg)}
+.th svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.th .sun{display:none}[data-theme=light] .th .sun{display:block}[data-theme=light] .th .moon{display:none}
+
+/* sections + type */
+section{position:relative;padding:clamp(84px,11vw,150px) clamp(16px,6vw,96px);scroll-margin-top:90px}
+.solid{background:var(--bg);border-top:1px solid var(--line)}
+.alt{background:var(--bg2)}
+.tag{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amb);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.tag::before{content:'';width:28px;height:1px;background:currentColor;transform-origin:0 50%}
+h2{font-size:clamp(28px,4.6vw,64px);margin-bottom:28px;max-width:17ch}
+.lead{max-width:52ch;color:var(--mut);margin:26px 0 34px;font-size:clamp(16px,1.5vw,20px)}
+.demo{font-family:'JetBrains Mono';font-size:11px;padding:3px 8px;border:1px dashed var(--amb);color:var(--amb);display:inline-block;vertical-align:middle;margin-left:8px;letter-spacing:.06em;border-radius:4px}
+.calc-note{font-size:12px;color:var(--mut);margin-top:12px}
+.hid{display:none!important}
+
+/* hero */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:140px;padding-bottom:120px;overflow:hidden}
+#hero h1{font-size:clamp(38px,8vw,122px);font-weight:800;max-width:12ch;line-height:.98}
+#hero h1 .w{display:inline-block;max-width:100%;overflow:hidden;vertical-align:top;padding-bottom:.1em}
+#hero h1 .w span{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#hero h1 em{font-style:normal;color:var(--amb);position:relative}
+.hero-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.ghost{padding:12px 20px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;transition:border-color .3s,transform .4s var(--ease)}
+.ghost:hover{border-color:var(--amb);transform:translateY(-2px)}
+.stats{display:flex;gap:44px;margin-top:56px;flex-wrap:wrap}
+.stats b{display:block;font-family:'Unbounded';font-size:clamp(26px,3vw,38px);color:var(--amb);font-weight:600;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mut)}
+.scroll-cue{position:absolute;left:clamp(16px,6vw,96px);bottom:34px;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.scroll-cue i{width:1px;height:56px;background:var(--line);position:relative;overflow:hidden}
+.scroll-cue i::after{content:'';position:absolute;left:0;top:-100%;width:1px;height:100%;background:var(--amb);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;position:relative;z-index:1;background:var(--bg)}
+.marquee .track{display:inline-flex;gap:56px;animation:mq 38s linear infinite;font-family:'Unbounded';font-size:clamp(18px,2.4vw,30px);color:var(--mut)}
+.marquee .track span{display:inline-flex;align-items:center;gap:56px}
+.marquee .track span::after{content:'◆';color:var(--amb);font-size:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* steps: pinned on desktop */
+#steps{padding-bottom:0}
+.steps-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center;min-height:100vh;padding-bottom:clamp(60px,8vw,110px)}
+.steps-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:30px 0;border-bottom:1px solid var(--line);opacity:.38;transition:opacity .6s var(--ease),transform .6s var(--ease);transform:translateX(0)}
+.step.on{opacity:1;transform:translateX(10px)}
+.step .n{font-family:'Unbounded';font-size:46px;color:transparent;-webkit-text-stroke:1px var(--cu);font-weight:800;line-height:1}
+.step h3{font-size:clamp(20px,2vw,26px);margin-bottom:8px}
+.step p{color:var(--mut)}
+.formula{margin-top:8px;padding:18px 22px;background:var(--glass);backdrop-filter:blur(8px);border-left:3px solid var(--amb);font-family:'JetBrains Mono';font-size:14px;border-radius:0 12px 12px 0}
+.visual{position:relative;aspect-ratio:1;max-width:520px;justify-self:center;width:100%}
+.visual svg{width:100%;height:100%;overflow:visible}
+.visual .ring{fill:none;stroke:var(--line);stroke-width:1}
+.visual .draw{fill:none;stroke:var(--amb);stroke-width:2;stroke-linecap:round}
+.visual .dot{fill:var(--amb)}
+.visual .lbl{font-family:'JetBrains Mono';font-size:12px;fill:var(--mut)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden;transition:transform .5s var(--ease),border-color .4s;isolation:isolate}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 45%);opacity:0;transition:opacity .4s;z-index:-1}
+.card:hover{transform:translateY(-4px);border-color:rgba(166,201,184,.45)}
+.card:hover::before{opacity:1}
+.card .ic{font-family:'JetBrains Mono';font-size:12px;color:var(--amb);letter-spacing:.14em;margin-bottom:38px;display:block}
+.card h3{font-size:clamp(18px,1.9vw,24px);margin-bottom:10px}
+.card p{color:var(--mut);font-size:15px}
+.c1{grid-column:span 4;min-height:280px}
+.c2{grid-column:span 2}
+.c3{grid-column:span 2}
+.c4{grid-column:span 2}
+.c5{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between}
+.pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{font-family:'JetBrains Mono';font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mut)}
+
+/* calc */
+#calc{min-height:100vh;padding-top:0;padding-bottom:0}
+.calc-in{min-height:100vh;display:grid;grid-template-columns:minmax(300px,540px) 1fr;align-items:center;gap:40px;padding:110px 0}
+.panel{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:30px}
+.panel h2{font-size:clamp(22px,2.6vw,34px);margin-bottom:18px;max-width:none}
+.fld{margin-bottom:18px}
+.fld label{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:8px}
+.fld label b{color:var(--ink);font-family:'JetBrains Mono';font-weight:600}
+input[type=number]{width:100%;padding:13px 16px;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:600 18px 'JetBrains Mono';outline:none;transition:border-color .3s}
+input[type=number]:focus{border-color:var(--amb)}
+input[type=range]{width:100%;accent-color:var(--amb);height:22px}
+.res{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.res small{display:block;font-size:12px;color:var(--mut);font-family:'JetBrains Mono';text-transform:uppercase;letter-spacing:.1em}
+.res b{font-family:'Unbounded';font-size:clamp(18px,2vw,26px);font-weight:600;font-variant-numeric:tabular-nums}
+.res .big{background:var(--bg2);border-radius:16px;padding:14px 16px}
+.res .big b{color:var(--amb)}
+.calc-hint{align-self:end;justify-self:end;text-align:right;color:var(--mut);font-family:'JetBrains Mono';font-size:12px}
+
+/* courses */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.tab{padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;transition:.3s var(--ease)}
+.tab.on,.tab:hover{background:var(--cu);color:#10262b;border-color:var(--cu)}
+.course{position:relative;display:grid;grid-template-columns:70px 1fr auto;gap:24px;align-items:center;padding:24px 18px;border-top:1px solid var(--line);transition:background .4s,padding .4s var(--ease);overflow:hidden;isolation:isolate}
+.course:last-child{border-bottom:1px solid var(--line)}
+.course::before{content:'';position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 50%);opacity:0;transition:opacity .4s;z-index:-1}
+.course:hover{padding-left:28px}
+.course:hover::before{opacity:1}
+.course .i{font-family:'JetBrains Mono';color:var(--amb)}
+.course h3{font-size:clamp(17px,1.8vw,22px);font-weight:600}
+.course small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.course .m{font-family:'JetBrains Mono';font-size:13px;color:var(--mut)}
+.courses-in{animation:fadeUp .6s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* quiz */
+.quiz{max-width:880px;margin:0 auto;border:1px solid var(--line);border-radius:28px;background:var(--glass);backdrop-filter:blur(14px);padding:clamp(22px,3.5vw,44px);position:relative;overflow:hidden}
+.qtop{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:13px;color:var(--mut);margin-bottom:14px}
+.bar{height:4px;border-radius:4px;background:var(--line);margin-bottom:30px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cu),var(--amb));transition:width .1s linear}
+.q{font-family:'Unbounded';font-size:clamp(18px,2.2vw,26px);margin-bottom:24px;font-weight:600;line-height:1.25}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:14px;transition:background .3s,border-color .3s,transform .4s var(--ease);display:flex;gap:14px;align-items:flex-start}
+.opt:hover{border-color:var(--amb);transform:translateX(6px)}
+.opt span{font-family:'JetBrains Mono';color:var(--amb);flex:none}
+.opt.ok{border-color:var(--ok);background:rgba(143,191,106,.14)}.opt.bad{border-color:var(--bad);background:rgba(224,90,58,.14)}
+.opts.lock .opt{pointer-events:none}
+.opt:disabled{cursor:default}.opt:disabled:hover{transform:none}
+.score{font-family:'Unbounded';font-size:clamp(60px,10vw,124px);font-weight:800;color:var(--amb);line-height:1}
+
+/* bot */
+.tgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:center}
+.feat{list-style:none;margin:24px 0 34px}
+.feat li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:16px}
+.feat li:last-child{border-bottom:1px solid var(--line)}
+.feat li::before{content:'';width:10px;height:10px;margin-top:8px;flex:none;background:var(--cu);transform:rotate(45deg)}
+.phone{width:min(100%,330px);margin:0 auto;border:1px solid var(--line);border-radius:38px;padding:16px;background:var(--bg2);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.chat{border-radius:26px;background:var(--bg);min-height:430px;padding:18px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.chat .hd{font-family:'JetBrains Mono';font-size:12px;color:var(--mut);text-align:center;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.msg{max-width:84%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.4;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.msg.in{opacity:1;transform:none}
+.msg.bot{background:var(--glass);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--cu);color:#10262b;border-bottom-right-radius:4px;align-self:flex-end}
+.msg .kb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.msg .kb span{font-family:'JetBrains Mono';font-size:11px;border:1px solid var(--amb);color:var(--amb);padding:4px 8px;border-radius:8px}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line);opacity:0;transition:opacity .3s}
+.typing.in{opacity:1}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.contacts{padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--bg2)}
+.contacts h3{font-size:22px;margin-bottom:18px}
+.contacts dl div{padding:12px 0;border-top:1px solid var(--line)}
+.contacts dt{font-family:'JetBrains Mono';font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.12em}
+.contacts dd{font-size:17px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px)}
+details{border-top:1px solid var(--line);padding:20px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-weight:500;font-size:18px;transition:color .3s}
+summary:hover{color:var(--amb)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:'JetBrains Mono';color:var(--amb);font-size:24px;line-height:1;transition:transform .5s var(--ease)}
+details[open] summary::after{transform:rotate(135deg)}
+details p{color:var(--mut);margin-top:12px;max-width:60ch;animation:fadeUp .5s var(--ease)}
+
+/* reveal / line draw */
+.rv{opacity:0}
+footer{padding:30px clamp(16px,6vw,96px);background:var(--bg);border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+
+/* cursor */
+#cur,#cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:50%;display:none}
+#cur{width:8px;height:8px;background:var(--amb);margin:-4px 0 0 -4px}
+#cur2{width:38px;height:38px;border:1px solid var(--amb);margin:-19px 0 0 -19px;transition:width .3s,height .3s,margin .3s,background .3s}
+#cur2.h{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(166,201,184,.12)}
+@media(hover:hover) and (pointer:fine) and (min-width:900px){body.cc,body.cc *{cursor:none!important}body.cc #cur,body.cc #cur2{display:block}}
+
+/* ---- design pass 2 ---- */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#hero::before{content:'';position:absolute;right:-12vw;top:8vh;width:min(70vw,860px);height:min(70vw,860px);border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 62%);filter:blur(24px);pointer-events:none;z-index:0;animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08) translate(-2%,2%)}}
+#hero>*:not(.scroll-cue):not(.hero-photo){position:relative;z-index:1}
+.hero-photo{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:grayscale(.35) contrast(1.05) brightness(.5);animation:kb 26s ease-in-out infinite alternate;transform-origin:70% 40%}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,rgba(0,0,0,0) 65%),linear-gradient(0deg,var(--bg) 4%,transparent 45%)}
+[data-theme=light] .hero-photo img{filter:grayscale(.6) contrast(1.02) brightness(1.15);opacity:.5}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-2%,-1%)}}
+.photo-band{padding:clamp(60px,9vw,120px) clamp(16px,6vw,96px) clamp(40px,6vw,80px);background:var(--bg)}
+.pb-frame{position:relative;overflow:hidden;border-radius:28px;height:min(72vh,640px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.pb-frame img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;filter:saturate(.85)}
+.pb-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,34,39,.55),transparent 55%);pointer-events:none}
+.pb-cap{display:grid;grid-template-columns:1fr 1fr;gap:30px 60px;align-items:end;margin-top:28px}
+.pb-cap p{font-size:clamp(17px,1.6vw,22px);color:var(--hi);max-width:40ch}
+.pb-cap small{grid-column:1/-1;font-size:12px;color:var(--mut);font-family:'JetBrains Mono'}
+.pb-cap small a{color:var(--amb);border-bottom:1px solid currentColor}
+.pb-cap .tag{margin-bottom:12px}
+@media(max-width:900px){.pb-cap{grid-template-columns:1fr}.pb-frame{height:52vh;border-radius:20px}}
+/* responsive */
+.tg{position:relative;overflow:hidden}
+.tg::after{content:'';position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .75s var(--ease);pointer-events:none}
+.tg:hover::after{left:130%}
+.card:hover{box-shadow:0 0 0 1px rgba(166,201,184,.35),0 36px 70px -34px rgba(0,0,0,.55)}
+.card .ic{display:inline-flex;align-items:center;gap:10px}
+.card .ic::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--amb);box-shadow:0 0 0 0 var(--glow);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--glow)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;margin:12px 0;border-radius:4px;background:linear-gradient(90deg,var(--amb) var(--p,50%),var(--line) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--amb);box-shadow:0 0 0 6px var(--glow);transition:transform .3s var(--ease)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--amb)}
+.course{overflow:hidden}
+.course::after{content:'→';position:absolute;right:20px;top:50%;transform:translate(-12px,-50%);opacity:0;color:var(--amb);font-size:22px;transition:opacity .35s,transform .45s var(--ease)}
+.course:hover::after{opacity:1;transform:translate(0,-50%)}
+.course .m{transition:opacity .3s}
+.course:hover .m{opacity:0}
+.res .big{box-shadow:inset 0 0 0 1px var(--line)}
+.opt{position:relative;overflow:hidden}
+.opt:not(:disabled):hover{background:var(--glow)}
+.quiz::before{content:'';position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
+details summary{padding-right:6px}
+footer{position:relative}
+/* responsive */
+@media(max-width:1100px){nav a{padding:8px 10px}}
+@media(max-width:900px){
+  nav{display:none}
+  .steps-wrap,.calc-in,.tgrid,.faq{grid-template-columns:1fr}
+  .steps-wrap{min-height:0}
+  .visual{max-width:360px}
+  .calc-hint{display:none}
+  .calc-in{min-height:0;padding:90px 0 60px}
+  #calc{min-height:0;padding-bottom:60px}
+  .bento{grid-template-columns:1fr 1fr}
+  .c1,.c5{grid-column:span 2}.c2,.c3,.c4{grid-column:span 1}
+  .course{grid-template-columns:44px 1fr;gap:12px}.course .m{grid-column:2}
+  .stats{gap:26px}
+  .scroll-cue{display:none}
+  .tg.hd{display:none}
+}
+@media(max-width:620px){
+  .bento{grid-template-columns:1fr}
+  .c1,.c2,.c3,.c4,.c5{grid-column:span 1}
+  #hero h1{font-size:clamp(30px,9vw,44px);overflow-wrap:anywhere}
+  .res{grid-template-columns:1fr}
+  .panel{padding:20px}
+  .tabs .tab{min-height:44px}
+  section{scroll-margin-top:120px}
+  header{background:var(--glass)}
+}
+:focus-visible{outline:3px solid #a5c2b1;outline-offset:4px}
+button,a,summary{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur2"></div>
+<div id="progress"></div>
+<canvas id="gl"></canvas>
+
+<header>
+  <a href="#hero" class="logo" data-magnet><img class="brand-mark" alt="" src="img/brand-mark.png">ПрофНавигатор</a>
+  <nav id="nav">
+    <a href="#steps">Как работает</a><a href="#features">Возможности</a><a href="#calc">Калькулятор</a><a href="#courses">Курсы</a><a href="#quiz">Тест</a><a href="#bot">Бот</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="hr">
+    <button class="th" id="themeBtn" data-magnet aria-label="Включить светлую тему">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+    </button>
+    <a class="tg hd" href="#bot" data-magnet>Telegram-бот</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <div class="hero-photo" aria-hidden="true"><img src="img/quarry-pit.jpg" alt=""></div>
+  <span class="tag">АО «Алмалыкский ГМК» · для ИТР</span>
+  <h1 id="h1">Подготовка к <em>KPI-тестированию</em></h1>
+  <p class="lead">Тренируйтесь по тематическим разделам, повторяйте ошибки и следите за своим прогрессом в Telegram-боте.</p>
+  <div class="hero-row">
+    <a class="tg" href="#bot" data-magnet>Открыть тренажёр <span class="arr">→</span></a>
+    <a class="ghost" href="#steps" data-magnet>Как это работает</a>
+  </div>
+  <div class="stats">
+    <div><b data-count="268">268</b><span>вопросов в банке</span></div>
+    <div><b data-count="9">9</b><span>тематических блоков</span></div>
+    <div><b data-count="2">2</b><span>языка: русский и узбекский</span></div>
+  </div>
+  <div class="scroll-cue"><i></i>Прокрутите</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="quarry" class="photo-band" aria-label="Карьер АГМК">
+  <div class="pb-frame"><img src="img/quarry-pit.jpg" alt="Карьер АГМК: открытые горные работы"></div>
+  <div class="pb-cap">
+    <span class="tag">Открытые горные работы</span>
+    <p>Карьер — основа производства комбината. Учебный тренажёр для ИТР готовит к KPI-тестированию по всем подразделениям.</p>
+    <small>Фото: <a href="https://agmk.uz" target="_blank" rel="noopener noreferrer">АГМК · agmk.uz</a></small>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="steps-wrap">
+    <div>
+      <span class="tag rv">01 — Как работает тренажёр</span>
+      <h2 class="rv">Как устроен тренажёр</h2>
+      <div class="steps-list" id="stepsList">
+        <div class="step"><span class="n">1</span><div><h3>Выберите раздел</h3><p>Откройте тренировку по интересующей теме.</p></div></div>
+        <div class="step"><span class="n">2</span><div><h3>Ответьте на вопросы</h3><p>В тренировке после каждого ответа появляется разбор.</p></div></div>
+        <div class="step"><span class="n">3</span><div><h3>Повторите ошибки</h3><p>Вернитесь к вопросам, которые требуют повторения.</p></div></div>
+        <div class="step"><span class="n">4</span><div><h3>Проверьте прогресс</h3><p>Посмотрите освоенные вопросы и результат последнего экзамена.</p></div></div>
+      </div>
+      <div class="formula rv" style="margin-top:30px">К ответам добавлена информация об источнике и сверке, если она есть в банке.</div>
+    </div>
+    <div class="visual rv" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle class="ring" cx="200" cy="200" r="180"/>
+        <circle class="ring" cx="200" cy="200" r="130" stroke-dasharray="4 8"/>
+        <circle class="ring" cx="200" cy="200" r="80"/>
+        <path id="path1" class="draw" d="M200 20 C 320 60, 380 180, 330 280 S 150 380, 90 300 S 40 130, 130 80 S 240 40, 280 110"/>
+        <circle id="pdot" class="dot" r="6" cx="200" cy="20"/>
+        <text class="lbl" x="200" y="200" text-anchor="middle" dominant-baseline="middle" id="pct">0%</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="solid">
+  <span class="tag rv">02 — Возможности</span>
+  <h2 class="rv">Всё в одном боте</h2>
+  <div class="bento">
+    <div class="card c1 rv"><span class="ic">01</span><h3>Тренировка</h3><p>Выберите раздел и отвечайте на 10 вопросов. Разбор и источник показываются после каждого ответа.</p>
+      <div class="pill-row"><span class="pill">9 разделов</span><span class="pill">случайный порядок</span><span class="pill">сначала новые вопросы</span></div></div>
+    <div class="card c2 rv"><span class="ic">02</span><h3>Экзамен</h3><p>20 вопросов за 30 минут. Порог — 70 %, разбивка по разделам.</p></div>
+    <div class="card c3 rv"><span class="ic">03</span><h3>Мои ошибки</h3><p>Неверные ответы возвращаются, пока вы не ответите верно дважды подряд.</p></div>
+    <div class="card c4 rv"><span class="ic">04</span><h3>Карточки</h3><p>Вопросы без ответа в банке: отметьте «Знаю» или «Не знаю».</p></div>
+    <div class="card c5 rv"><div><span class="ic">05</span><h3>Прогресс и язык</h3><p>Освоенность по каждому разделу и итог последнего экзамена. Интерфейс на русском и узбекском.</p></div>
+      <div class="pill-row"><span class="pill">RU</span><span class="pill">O‘zbekcha</span></div></div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="calc-in" id="calcIn">
+    <div class="panel">
+      <span class="tag">03 — Калькулятор <span class="demo">ДЕМО</span></span>
+      <h2>Пример расчёта премии</h2>
+      <div class="fld"><label for="sal">Оклад, сум</label><input type="number" id="sal" value="10000000" min="0" step="100000"></div>
+      <div class="fld"><label for="base">База премии, % от оклада <b id="baseV">20%</b></label><input type="range" id="base" min="0" max="100" value="20"></div>
+      <div class="fld"><label for="k1">K1 · Выполнение плана <b id="k1V">100%</b></label><input type="range" id="k1" min="0" max="120" value="100"></div>
+      <div class="fld"><label for="k2">K2 · Качество <b id="k2V">100%</b></label><input type="range" id="k2" min="0" max="120" value="100"></div>
+      <div class="fld"><label for="k3">K3 · Охрана труда и ТБ <b id="k3V">100%</b></label><input type="range" id="k3" min="0" max="120" value="100"></div>
+      <div class="res" aria-live="polite">
+        <div><small>Премия</small><b id="rB">0</b></div>
+        <div class="big"><small>Итого</small><b id="rT">0</b></div>
+        <div><small>Индекс KPI</small><b id="rK">100%</b></div>
+        <div><small>Δ к базе</small><b id="rD">0%</b></div>
+      </div>
+      <p class="calc-note">Условная формула: оклад × база × среднее трёх показателей. Это учебный пример: реальные правила расчёта премии необходимо уточнить у работодателя. Данные остаются на устройстве.</p>
+    </div>
+    <div class="calc-hint">↗ линия расплава в 3D<br>меняет высоту вместе с вашим KPI</div>
+  </div>
+</section>
+
+<section id="courses" class="solid">
+  <span class="tag rv">04 — Каталог курсов</span>
+  <h2 class="rv">Примеры направлений обучения</h2>
+  <div class="tabs rv" id="tabs"></div>
+  <div id="clist"></div>
+  <p class="calc-note rv">Это примеры направлений. Актуальную программу и порядок записи уточняйте в учебном центре.</p>
+</section>
+
+<section id="quiz" class="solid alt">
+  <span class="tag rv">05 — Демо-тест <span class="demo">ДЕМО</span></span>
+  <h2 class="rv">Пять вопросов, по 20 секунд на каждый</h2>
+  <div class="quiz rv">
+    <div id="qStart">
+      <p class="lead" style="margin-top:0">Короткая проверка общих понятий. Вопросы демонстрационные и не заменяют аттестацию. Результат не сохраняется.</p>
+      <button class="tg" id="qGo" data-magnet>Начать тест <span class="arr">→</span></button>
+    </div>
+    <div id="qBody" class="hid">
+      <div class="qtop"><span id="qNum">1 / 5</span><span id="qTime">20 с</span></div>
+      <div class="bar"><i id="qBar"></i></div>
+      <div class="q" id="qText" aria-live="polite"></div>
+      <div class="opts" id="qOpts"></div>
+    </div>
+    <div id="qRes" class="hid">
+      <span class="tag">Результат</span>
+      <div class="score"><span id="sc">0</span><span style="font-size:.4em;color:var(--mut)"> / 5</span></div>
+      <p class="lead" id="scT"></p>
+      <button class="tg" id="qAgain" data-magnet>Пройти ещё раз</button>
+    </div>
+  </div>
+</section>
+
+<section id="bot" class="solid">
+  <div class="tgrid">
+    <div>
+      <span class="tag rv">06 — Telegram-бот</span>
+      <h2 class="rv">KPI и обучение — в кармане</h2>
+      <ul class="feat rv">
+        <li>Тренировка по тематическим разделам</li>
+        <li>Учебный экзамен и работа над ошибками</li>
+        <li>Карточки для вопросов, ответы на которые уточняются</li>
+        <li>Прогресс и выбор русского или узбекского языка</li>
+      </ul>
+      <a class="tg rv" href="https://t.me/kpi_agmk_bot" target="_blank" rel="noopener noreferrer" data-magnet>Открыть Telegram-бота <span class="arr">→</span></a>
+    </div>
+    <div class="rv">
+      <div class="phone"><div class="chat" id="chat" aria-label="Пример диалога с ботом">
+        <div class="hd">@kpi_agmk_bot</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="solid alt">
+  <div class="faq">
+    <div>
+      <span class="tag rv">07 — FAQ</span>
+      <h2 class="rv">Частые вопросы</h2>
+      <details class="rv"><summary>Что такое KPI?</summary><p>Ключевой показатель эффективности (Key Performance Indicator): измеримая цель, по которой оценивается результат работы.</p></details>
+      <details class="rv"><summary>Как рассчитывается моя премия?</summary><p>Правила, веса и базу премирования уточняйте у работодателя. Калькулятор на сайте показывает условный пример.</p></details>
+      <details class="rv"><summary>Кто устанавливает мои показатели?</summary><p>Порядок постановки целей уточняйте у руководителя или в подразделении, отвечающем за KPI.</p></details>
+      <details class="rv"><summary>Что, если я не согласен с оценкой?</summary><p>Порядок пересмотра и сроки уточняйте у непосредственного руководителя.</p></details>
+      <details class="rv"><summary>Обязательно ли обучение?</summary><p>Обязательные курсы и сроки зависят от должности. Уточните их в учебном центре.</p></details>
+      <details class="rv"><summary>Как подключить Telegram-бота?</summary><p>Откройте бота по кнопке и нажмите «Начать». При ограниченном доступе передайте свой идентификатор администратору.</p></details>
+    </div>
+    <div class="contacts rv">
+      <h3>Уточнение информации</h3><p>Официальные правила KPI, контакты и программу обучения уточняйте у работодателя.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>© ПрофНавигатор · Учебный проект</span><span>Учебный макет. Расчёт премии приведён для примера.</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var MOB=window.innerWidth<900||window.matchMedia('(pointer:coarse)').matches;
+var root=document.documentElement;
+var state={m:0,k:1,kc:1,mx:0,my:0};
+var hasG=!!(window.gsap&&window.ScrollTrigger);
+if(hasG)gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- Theme ---------- */
+var savedTheme=null; try{savedTheme=localStorage.getItem('agmk-theme')}catch(e){}
+var theme=savedTheme||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+var applyGL=function(){};
+function setTheme(t){theme=t;root.setAttribute('data-theme',t);$('#themeBtn').setAttribute('aria-label',t==='dark'?'Включить светлую тему':'Включить тёмную тему');try{localStorage.setItem('agmk-theme',t)}catch(e){}applyGL()}
+setTheme(theme);
+$('#themeBtn').addEventListener('click',function(){setTheme(theme==='dark'?'light':'dark')});
+
+/* ---------- Smooth anchors ---------- */
+$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+  var id=a.getAttribute('href');if(id.length<2)return;var el=$(id);if(!el)return;e.preventDefault();
+  el.scrollIntoView({behavior:RM?'auto':'smooth'});
+})});
+
+/* ---------- Progress bar + nav highlight ---------- */
+var prog=$('#progress');
+addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')'},{passive:true});
+(function(){
+  var links=$$('#nav a');var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var a=map[en.target.id];if(a)a.classList.add('on')}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+})();
+
+/* ---------- Marquee ---------- */
+(function(){
+  var items=['Основы охраны труда','Технологические процессы','Лидерство на производстве','Цифровые навыки','KPI простыми словами','Демо-тест','Telegram-бот','Узбекский язык'];
+  var t=$('#track');var html=items.concat(items).map(function(s){return '<span>'+s+'</span>'}).join('');t.innerHTML=html;
+})();
+
+/* ---------- Three.js ---------- */
+var cv=$('#gl'),renderer,scene,camera,group,mat,gl3=false;
+try{
+  renderer=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'});
+  gl3=true;
+}catch(e){gl3=false}
+var N=MOB?9000:30000,DPR=Math.min(window.devicePixelRatio||1,MOB?1.5:2);
+if(gl3){
+  renderer.setPixelRatio(DPR);renderer.setSize(innerWidth,innerHeight,false);
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);camera.position.z=8;
+  group=new THREE.Group();scene.add(group);
+  var ore=new Float32Array(N*3),melt=new Float32Array(N*3),gr=new Float32Array(N*3),seed=new Float32Array(N),pos=new Float32Array(N*3);
+  for(var i=0;i<N;i++){
+    var s=Math.random();seed[i]=s;
+    var u=Math.random()*2-1,th=Math.random()*6.2832,rr=1.9*Math.cbrt(Math.random())*(.78+.4*Math.sin(u*5+th*3)*.5+.2),sq=Math.sqrt(1-u*u);
+    var ox=rr*sq*Math.cos(th)*1.15,oy=rr*u,oz=rr*sq*Math.sin(th);
+    if(Math.random()<.55){ox=Math.round(ox*3)/3;oy=Math.round(oy*3)/3;oz=Math.round(oz*3)/3}
+    ore[i*3]=ox;ore[i*3+1]=oy;ore[i*3+2]=oz;
+    var a=Math.random()*6.2832,r=Math.sqrt(Math.random())*5;
+    melt[i*3]=Math.cos(a)*r*1.25;melt[i*3+1]=-1.3+(Math.random()-.5)*.35;melt[i*3+2]=Math.sin(a)*r*.75;
+    var t2=Math.random(),area=Math.random()<.28;
+    gr[i*3]=-4.2+t2*8.4;gr[i*3+1]=area?Math.random():0;gr[i*3+2]=(Math.random()-.5)*(area?.5:.22);
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('aOre',new THREE.BufferAttribute(ore,3));
+  geo.setAttribute('aMelt',new THREE.BufferAttribute(melt,3));
+  geo.setAttribute('aGr',new THREE.BufferAttribute(gr,3));
+  geo.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));
+  mat=new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{uM:{value:0},uK:{value:1},uT:{value:0},uMouse:{value:new THREE.Vector2(99,99)},uPx:{value:DPR},
+      cA:{value:new THREE.Color},cB:{value:new THREE.Color},cC:{value:new THREE.Color},uA:{value:.85}},
+    vertexShader:[
+    'attribute vec3 aOre;attribute vec3 aMelt;attribute vec3 aGr;attribute float aSeed;',
+    'uniform float uM,uK,uT,uPx;uniform vec2 uMouse;varying float vS;varying float vM;varying float vH;',
+    'void main(){',
+    ' float a=smoothstep(0.,1.,clamp((uM-aSeed*.3)/.7,0.,1.));',
+    ' float b=smoothstep(0.,1.,clamp((uM-1.-aSeed*.3)/.7,0.,1.));',
+    ' vec3 o=aOre;o+=normalize(o+.001)*sin(uT*.8+aSeed*30.)*.04;o.xz=mat2(cos(uT*.15),-sin(uT*.15),sin(uT*.15),cos(uT*.15))*o.xz;',
+    ' vec3 m=aMelt;m.y+=sin(m.x*1.4+uT*1.1)*.22+cos(m.z*1.7+uT*.8)*.2;',
+    ' float t=(aGr.x+4.2)/8.4;',
+    ' float ly=-1.3+(t*2.3+.14*sin(t*14.+uT*1.2))*uK;',
+    ' vec3 g=vec3(aGr.x,ly-aGr.y*(ly+1.9),aGr.z);',
+    ' g.y+=sin(uT*2.+aSeed*40.)*.012;',
+    ' vec3 p=mix(mix(o,m,a),g,b);',
+    ' vec2 d=p.xy-uMouse;float f=exp(-dot(d,d)*1.2);p.xy+=normalize(d+.0001)*f*.7;p.z+=f*.5;',
+    ' vH=f;vS=aSeed;vM=uM;',
+    ' vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;',
+    ' gl_PointSize=(1.1+aSeed*2.0+f*1.5)*uPx*(7./-mv.z);}'].join('\n'),
+    fragmentShader:[
+    'uniform vec3 cA,cB,cC;uniform float uA;varying float vS;varying float vM;varying float vH;',
+    'void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;',
+    ' vec3 col=vM<1.?mix(cA,cB,vM):mix(cB,cC,vM-1.);',
+    ' col=mix(col,vec3(1.,.85,.5),vH*.6+step(.96,vS)*.3);',
+    ' gl_FragColor=vec4(col,smoothstep(.5,.1,d)*uA);}'].join('\n')
+  });
+  group.add(new THREE.Points(geo,mat));
+  applyGL=function(){
+    var L=theme==='light';
+    mat.uniforms.cA.value.set(L?'#274c48':'#69877d');mat.uniforms.cB.value.set(L?'#33685d':'#82ad9e');mat.uniforms.cC.value.set(L?'#214c46':'#b1d0bf');
+    mat.blending=L?THREE.NormalBlending:THREE.AdditiveBlending;mat.uniforms.uA.value=L?.7:.85;mat.needsUpdate=true;
+  };
+  applyGL();
+  addEventListener('resize',function(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();layoutGL()});
+  addEventListener('pointermove',function(e){
+    var nx=e.clientX/innerWidth*2-1,ny=-(e.clientY/innerHeight*2-1);
+    var hh=Math.tan(25*Math.PI/180)*8;state.mx=nx*hh*camera.aspect;state.my=ny*hh;
+  });
+}
+function layoutGL(){
+  if(!gl3)return;
+  var narrow=innerWidth<900;
+  group.scale.setScalar(narrow?Math.min(1,innerWidth/520):Math.min(1.05,innerWidth/1300+.2));
+}
+layoutGL();
+var clock=0,last=performance.now(),tx=0,ty=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  var dt=Math.min((now-last)/1000,.05);last=now;
+  if(!gl3||document.hidden)return;
+  if(!RM)clock+=dt;
+  var e=RM?1:.07;
+  state.mc=(state.mc||0)+(state.m-(state.mc||0))*e;
+  state.kc+=(state.k-state.kc)*(RM?1:.08);
+  var u=mat.uniforms;u.uM.value=state.mc;u.uK.value=state.kc;u.uT.value=clock;
+  var gx=group.position.x;
+  u.uMouse.value.set((state.mx-gx)/group.scale.x,state.my/group.scale.x);
+  var mm=Math.min(Math.max(state.mc,0),2),narrow=innerWidth<900;
+  tx=narrow?0:(mm<1?0:(mm-1)*2.4);ty=narrow?(mm<1?0:(mm-1)*1.2):0;
+  group.position.x+=(tx-group.position.x)*.06;group.position.y+=(ty-group.position.y)*.06;
+  group.rotation.y+=((state.mx*.02)-group.rotation.y)*.04;
+  group.rotation.x+=((-state.my*.015)-group.rotation.x)*.04;
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Hero text split ---------- */
+var h1=$('#h1');
+(function(){var out='';h1.childNodes.forEach(function(n){
+  var txt=n.textContent,em=n.nodeType===1;
+  txt.split(/\s+/).filter(Boolean).forEach(function(w){var s='<span class="w"><span>'+w+'</span></span> ';out+=em?'<em>'+s+'</em>':s});
+});h1.innerHTML=out})();
+
+/* ---------- Counters ---------- */
+function countUp(el){
+  var target=+el.getAttribute('data-count');if(!isFinite(target))return;
+  if(RM||!hasG){el.textContent=target;return}
+  var o={v:0};gsap.to(o,{v:target,duration:1.8,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)}});
+}
+if(hasG&&!RM){
+  var io2=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){countUp(en.target);io2.unobserve(en.target)}})},{threshold:.6}):null;
+  $$('[data-count]').forEach(function(el){io2?io2.observe(el):countUp(el)});
+}
+
+/* ---------- Motion: intro + scroll ---------- */
+if(hasG&&!RM){
+  var tl=gsap.timeline({defaults:{ease:'power4.out'}});
+  tl.from('#h1 .w span',{yPercent:110,duration:1.2,stagger:.08,delay:.15})
+    .from('#hero .tag,#hero .lead,#hero .hero-row,#hero .stats,.scroll-cue',{y:30,opacity:0,duration:1,stagger:.1,ease:'power3.out'},'-=.8');
+  $$('.rv').forEach(function(el){gsap.fromTo(el,{y:44,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}})});
+  gsap.to('#hero h1',{yPercent:-16,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.marquee .track',{xPercent:-8,ease:'none',scrollTrigger:{trigger:'.marquee',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.to('.calc-hint',{yPercent:-40,ease:'none',scrollTrigger:{trigger:'#calc',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.utils.toArray('.card').forEach(function(c,idx){gsap.fromTo(c,{y:60,opacity:0},{y:0,opacity:1,duration:.9,delay:(idx%3)*.08,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 92%',once:true}})});
+  ScrollTrigger.matchMedia({
+    '(min-width: 901px)':function(){
+      ScrollTrigger.create({trigger:'#steps',start:'top top',end:'+=160%',pin:'.steps-wrap',pinSpacing:true});
+      ScrollTrigger.create({trigger:'#calc',start:'top top',end:'+=70%',pin:'#calcIn',pinSpacing:true});
+    }
+  });
+}
+if(hasG&&!RM){
+  var pbf=$('.pb-frame');
+  if(pbf){
+    gsap.fromTo(pbf,{clipPath:'inset(16% 12% 16% 12% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 28px)',ease:'none',scrollTrigger:{trigger:pbf,start:'top 90%',end:'top 25%',scrub:true}});
+    gsap.fromTo('.pb-frame img',{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:pbf,start:'top bottom',end:'bottom top',scrub:true}});
+  }
+}
+if(!hasG||RM){$$('.rv').forEach(function(el){el.style.opacity=1})}
+/* stepper highlight */
+var steps=$$('.step');
+function setStep(i){steps.forEach(function(s,j){s.classList.toggle('on',j<=i)})}
+if(hasG&&!RM){
+  ScrollTrigger.create({trigger:'#steps',start:'top top',end:'+=160%',scrub:true,onUpdate:function(s){setStep(Math.min(steps.length-1,Math.floor(s.progress*steps.length)))}});
+}else{setStep(steps.length-1)}
+/* ring draw + percent */
+(function(){
+  var p=$('#path1'),dot=$('#pdot'),lbl=$('#pct');if(!p)return;
+  var len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;
+  var o={v:0};
+  function apply(){var pt=p.getPointAtLength(o.v*len);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);p.style.strokeDashoffset=len*(1-o.v);lbl.textContent=Math.round(o.v*100)+'%'}
+  if(hasG&&!RM){ScrollTrigger.create({trigger:'.visual',start:'top 75%',end:'bottom 35%',scrub:.6,onUpdate:function(s){o.v=s.progress;apply()}})}
+  else{o.v=1;apply()}
+})();
+
+/* ---------- Mouse spotlight on cards/courses ---------- */
+function spot(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})}
+$$('.card').forEach(spot);
+
+/* ---------- Cursor ---------- */
+if(!MOB&&!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.body.classList.add('cc');
+  var c1=$('#cur'),c2=$('#cur2'),cx=0,cy=0,rx=0,ry=0,mg=null;
+  addEventListener('pointermove',function(e){cx=e.clientX;cy=e.clientY;
+    if(mg){var r=mg.getBoundingClientRect();mg.style.transform='translate('+((cx-(r.left+r.width/2))*.25)+'px,'+((cy-(r.top+r.height/2))*.35)+'px)'}});
+  $$('a,button,summary,input[type=range],[data-magnet]').forEach(function(el){
+    el.addEventListener('pointerenter',function(){c2.classList.add('h');if(el.hasAttribute('data-magnet'))mg=el});
+    el.addEventListener('pointerleave',function(){c2.classList.remove('h');if(mg===el){el.style.transition='transform .4s';el.style.transform='';setTimeout(function(){el.style.transition=''},400);mg=null}});
+  });
+  (function cl(){requestAnimationFrame(cl);rx+=(cx-rx)*.16;ry+=(cy-ry)*.16;
+    c1.style.transform='translate('+cx+'px,'+cy+'px)';c2.style.transform='translate('+rx+'px,'+ry+'px)'})();
+}
+
+/* ---------- Calculator ---------- */
+var fmt=new Intl.NumberFormat('ru-RU');
+function num(id){var value=parseFloat($(id).value);return Number.isFinite(value)?value:0}
+function calc(){
+  $$('input[type=range]').forEach(function(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')});
+  var sal=Math.max(0,num('#sal')),base=num('#base')/100,k1=num('#k1')/100,k2=num('#k2')/100,k3=num('#k3')/100;
+  $('#baseV').textContent=Math.round(base*100)+'%';$('#k1V').textContent=Math.round(k1*100)+'%';$('#k2V').textContent=Math.round(k2*100)+'%';$('#k3V').textContent=Math.round(k3*100)+'%';
+  var idx=(k1+k2+k3)/3,bonus=sal*base*idx,total=sal+bonus;
+  $('#rK').textContent=Math.round(idx*100)+'%';
+  $('#rD').textContent=(idx>=1?'+':'')+Math.round((idx-1)*100)+'%';
+  $('#rB').textContent=fmt.format(Math.round(bonus));$('#rT').textContent=fmt.format(Math.round(total));
+  if(hasG&&!RM)gsap.fromTo('#rT',{scale:1.08},{scale:1,duration:.35,ease:'back.out(2)'});
+  state.k=.3+Math.min(idx,1.2)*(base>0?(.55+Math.min(base,.5)*1.2):.55)*1.0;
+  state.k=Math.max(.25,Math.min(state.k,1.6));
+}
+['#sal','#base','#k1','#k2','#k3'].forEach(function(s){$(s).addEventListener('input',calc)});
+calc();
+
+/* ---------- Courses (демо) ---------- */
+var CAT={
+ 'Охрана труда и ТБ':['основы охраны труда','безопасность при работах повышенной опасности','действия в нештатных ситуациях'],
+ 'Технологические':['технологический процесс по профилю','энергоэффективность производства','контроль качества и метрология'],
+ 'Лидерство':['управление командой','постановка целей и обратная связь','принятие решений'],
+ 'Цифровые навыки':['данные и отчётность','цифровые системы комбината','основы автоматизации и SCADA']
+};
+var names=Object.keys(CAT),curCat='Все';
+function renderC(){
+  var out='',n=0;
+  names.forEach(function(k){if(curCat!=='Все'&&curCat!==k)return;CAT[k].forEach(function(t){n++;
+    out+='<div class="course"><span class="i">'+String(n).padStart(2,'0')+'</span><div><h3>'+t+'</h3><small>'+k+'</small></div><span class="m">Пример направления</span></div>'});});
+  var box=$('#clist');box.innerHTML='<div class="courses-in">'+out+'</div>';
+  $$('.course').forEach(spot);
+}
+$('#tabs').innerHTML=['Все'].concat(names).map(function(n){return '<button class="tab'+(n==='Все'?' on':'')+'" aria-pressed="'+(n==='Все')+'" data-c="'+n+'">'+n+'</button>'}).join('');
+$$('.tab').forEach(function(b){b.addEventListener('click',function(){curCat=b.dataset.c;$$('.tab').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});renderC()})});
+renderC();
+
+/* ---------- Telegram chat demo (motion) ---------- */
+(function(){
+  var chat=$('#chat');if(!chat)return;
+  var script=[
+    {f:'me',t:'/start'},
+    {f:'bot',t:'Выберите язык: Русский / Oʻzbekcha'},
+    {f:'me',t:'Русский'},
+    {f:'bot',t:'Выберите действие:',kb:['Тренировка','Экзамен','Мои ошибки','Прогресс']},
+    {f:'me',t:'Тренировка'},
+    {f:'bot',t:'Раздел «Охрана труда». Вопрос 1 из 10:',kb:['A','B','C','D']}
+  ];
+  function add(item){
+    var d=document.createElement('div');d.className='msg '+(item.f==='me'?'me':'bot');d.textContent=item.t;
+    if(item.kb){var k=document.createElement('div');k.className='kb';item.kb.forEach(function(x){var s=document.createElement('span');s.textContent=x;k.appendChild(s)});d.appendChild(k)}
+    chat.appendChild(d);requestAnimationFrame(function(){d.classList.add('in')});
+  }
+  if(RM||!('IntersectionObserver' in window)){script.forEach(add);return}
+  var played=false;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(!en.isIntersecting||played)return;played=true;io.disconnect();
+    var t=0;
+    script.forEach(function(item,i){
+      if(item.f==='bot'){
+        setTimeout(function(){var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);requestAnimationFrame(function(){ty.classList.add('in')});
+          setTimeout(function(){ty.remove();add(item)},900)},t);
+        t+=1300;
+      }else{
+        setTimeout(function(){add(item)},t);t+=900;
+      }
+    });
+  })},{threshold:.4});
+  io.observe(chat);
+})();
+
+/* ---------- Quiz (демо) ---------- */
+var QS=[
+ {q:'Как расшифровывается KPI?',o:['Ключевой показатель эффективности','Контроль производственных инструкций','Коэффициент плановой интенсивности','Классификатор профессиональных индикаторов'],a:0},
+ {q:'Премия = оклад × база × K. Как изменится премия, если K снизится с 1,0 до 0,5?',o:['Не изменится','Уменьшится вдвое','Удвоится','Станет равной нулю'],a:1},
+ {q:'Что нужно сделать перед началом работ в зоне риска?',o:['Начать работу и проверить СИЗ позже','Проверить исправность средств индивидуальной защиты','Дождаться конца смены','Передать работу коллеге без инструктажа'],a:1},
+ {q:'Вы заметили неисправность оборудования, угрожающую безопасности. Первое действие?',o:['Продолжить, чтобы не сорвать план','Остановить работы и сообщить руководителю','Отметить в конце смены','Устранить самостоятельно без допуска'],a:1},
+ {q:'Что означает буква S в подходе SMART к постановке целей?',o:['Скорость','Конкретность (Specific)','Стоимость','Сложность'],a:1}
+];
+var qi=0,sc=0,tm=null,tl2=20,deadline=0,lock=false;
+function show(id,on){$(id).classList.toggle('hid',!on)}
+function enter(el){if(hasG&&!RM)gsap.fromTo(el,{x:40,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'})}
+function nextQ(){
+  if(qi>=QS.length){clearInterval(tm);show('#qBody',false);show('#qRes',true);$('#sc').textContent=sc;
+    $('#scT').textContent=sc>=4?'Отличный результат в демонстрационном тесте.':sc>=3?'Хорошо. Повторите материалы каталога курсов.':'Есть что повторить: загляните в каталог курсов.';
+    if(hasG&&!RM)gsap.fromTo('.score',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.8,ease:'back.out(2)'});return}
+  var Q=QS[qi];lock=false;tl2=20;
+  $('#qNum').textContent=(qi+1)+' / '+QS.length;$('#qText').textContent=Q.q;
+  var box=$('#qOpts');box.classList.remove('lock');
+  box.innerHTML=Q.o.map(function(t,i){return '<button class="opt" data-i="'+i+'"><span>'+'АБВГ'[i]+'</span>'+t+'</button>'}).join('');
+  $$('.opt').forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.i)})});
+  enter($('#qBody'));
+  clearInterval(tm);deadline=Date.now()+20000;tick();
+  tm=setInterval(function(){tl2=Math.max(0,(deadline-Date.now())/1000);tick();if(tl2<=0){pick(-1)}},100);
+}
+function tick(){var v=Math.max(0,tl2);$('#qTime').textContent=Math.ceil(v)+' с';$('#qBar').style.width=(v/20*100)+'%'}
+function pick(i){
+  if(lock)return;lock=true;clearInterval(tm);
+  if(Date.now()>=deadline)i=-1;
+  var Q=QS[qi],opts=$$('.opt');$('#qOpts').classList.add('lock');
+  opts.forEach(function(button){button.disabled=true});
+  opts[Q.a].classList.add('ok');
+  if(i===Q.a)sc++;else if(i>=0)opts[i].classList.add('bad');
+  qi++;setTimeout(nextQ,1000);
+}
+function startQ(){qi=0;sc=0;show('#qStart',false);show('#qRes',false);show('#qBody',true);nextQ()}
+$('#qGo').addEventListener('click',startQ);$('#qAgain').addEventListener('click',startQ);
+
+})();
+</script>
+</body>
+</html>
