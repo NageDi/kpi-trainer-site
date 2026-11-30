@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ПрофНавигатор — обучение и KPI</title>
 <meta name="description" content="Учебный макет для подготовки к KPI-тестированию: тренажёр, демонстрационный тест и пример расчёта.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ПрофНавигатор — подготовка к KPI-тестированию">
+<meta property="og:description" content="Тренажёр в Telegram: 268 вопросов, 9 тематических блоков, русский и узбекский языки.">
+<meta property="og:image" content="https://nagedi.github.io/kpi-trainer-site/img/quarry-pit.jpg">
+<meta name="theme-color" content="#0d2227">
+<link rel="icon" type="image/png" href="img/brand-mark-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Unbounded:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -155,6 +161,8 @@ input[type=range]{width:100%;accent-color:var(--amb);height:22px}
 .opt span{font-family:'JetBrains Mono';color:var(--amb);flex:none}
 .opt.ok{border-color:var(--ok);background:rgba(143,191,106,.14)}.opt.bad{border-color:var(--bad);background:rgba(224,90,58,.14)}
 .opts.lock .opt{pointer-events:none}
+.qsrc{margin:16px 0 0;color:var(--mut);font-size:15px;min-height:1.5em}
+#qNext{margin-top:16px}
 .opt:disabled{cursor:default}.opt:disabled:hover{transform:none}
 .score{font-family:'Unbounded';font-size:clamp(60px,10vw,124px);font-weight:800;color:var(--amb);line-height:1}
 
@@ -402,10 +410,10 @@ button,a,summary{touch-action:manipulation}
 
 <section id="quiz" class="solid alt">
   <span class="tag rv">05 — Демо-тест <span class="demo">ДЕМО</span></span>
-  <h2 class="rv">Пять вопросов, по 20 секунд на каждый</h2>
+  <h2 class="rv">Пять вопросов из тренажёра, по 30 секунд на каждый</h2>
   <div class="quiz rv">
     <div id="qStart">
-      <p class="lead" style="margin-top:0">Короткая проверка общих понятий. Вопросы демонстрационные и не заменяют аттестацию. Результат не сохраняется.</p>
+      <p class="lead" style="margin-top:0">Вопросы в формате тренажёра: варианты из одной темы, после ответа — пояснение и источник. Тест не заменяет аттестацию, результат не сохраняется.</p>
       <button class="tg" id="qGo" data-magnet>Начать тест <span class="arr">→</span></button>
     </div>
     <div id="qBody" class="hid">
@@ -413,6 +421,8 @@ button,a,summary{touch-action:manipulation}
       <div class="bar"><i id="qBar"></i></div>
       <div class="q" id="qText" aria-live="polite"></div>
       <div class="opts" id="qOpts"></div>
+      <p class="qsrc" id="qSrc" aria-live="polite"></p>
+      <button class="tg hid" id="qNext">Дальше <span class="arr">→</span></button>
     </div>
     <div id="qRes" class="hid">
       <span class="tag">Результат</span>
@@ -757,39 +767,42 @@ renderC();
 
 /* ---------- Quiz (демо) ---------- */
 var QS=[
- {q:'Как расшифровывается KPI?',o:['Ключевой показатель эффективности','Контроль производственных инструкций','Коэффициент плановой интенсивности','Классификатор профессиональных индикаторов'],a:0},
- {q:'Премия = оклад × база × K. Как изменится премия, если K снизится с 1,0 до 0,5?',o:['Не изменится','Уменьшится вдвое','Удвоится','Станет равной нулю'],a:1},
- {q:'Что нужно сделать перед началом работ в зоне риска?',o:['Начать работу и проверить СИЗ позже','Проверить исправность средств индивидуальной защиты','Дождаться конца смены','Передать работу коллеге без инструктажа'],a:1},
- {q:'Вы заметили неисправность оборудования, угрожающую безопасности. Первое действие?',o:['Продолжить, чтобы не сорвать план','Остановить работы и сообщить руководителю','Отметить в конце смены','Устранить самостоятельно без допуска'],a:1},
- {q:'Что означает буква S в подходе SMART к постановке целей?',o:['Скорость','Конкретность (Specific)','Стоимость','Сложность'],a:1}
+ {q:'Какой производственный фактор называют вредным?',o:['Фактор, воздействие которого на работника может привести к его заболеванию','Фактор, воздействие которого на работника может привести к его травме','Фактор, который снижает производительность труда, но не влияет на здоровье','Фактор, связанный с работой сверх нормальной продолжительности рабочего времени'],a:0,s:'ПКМ № 263, п. 3. Фактор, который может привести к травме, называют опасным.'},
+ {q:'Кто проводит аттестацию рабочих мест по условиям труда?',o:['Работодатель совместно с аттестующей организацией по гражданско-правовому договору','Аттестующая организация самостоятельно по поручению органа государственной экспертизы','Государственная инспекция труда в ходе плановой проверки предприятия','Комиссия работодателя и профсоюза без привлечения сторонних организаций'],a:0,s:'ПКМ № 263, п. 10.'},
+ {q:'Какова нормальная продолжительность рабочего времени по Трудовому кодексу Республики Узбекистан?',o:['Не более 40 часов в неделю','Не более 42 часов в неделю','Не более 45 часов в неделю','Не более 48 часов в неделю'],a:0,s:'Трудовой кодекс РУз. Для отдельных категорий работников установлена сокращённая продолжительность.'},
+ {q:'Как подключают амперметр для измерения тока в цепи?',o:['Последовательно с нагрузкой','Параллельно нагрузке','Параллельно источнику питания','Между фазным проводом и корпусом'],a:0,s:'Через амперметр должен проходить весь ток нагрузки, поэтому его включают последовательно.'},
+ {q:'Какой флюс добавляют в плавильную и конвертерную печи для образования железистого (фаялитового) шлака?',o:['Кварцевый флюс (SiO₂)','Известняк (CaCO₃)','Плавиковый шпат (CaF₂)','Кальцинированную соду (Na₂CO₃)'],a:0,s:'Фаялит — силикат железа (2FeO·SiO₂): для него нужен кремнезём.'}
 ];
-var qi=0,sc=0,tm=null,tl2=20,deadline=0,lock=false;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var QT=30,qi=0,sc=0,tm=null,tl2=QT,ord=[],deadline=0,lock=false;
 function show(id,on){$(id).classList.toggle('hid',!on)}
 function enter(el){if(hasG&&!RM)gsap.fromTo(el,{x:40,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'})}
 function nextQ(){
   if(qi>=QS.length){clearInterval(tm);show('#qBody',false);show('#qRes',true);$('#sc').textContent=sc;
-    $('#scT').textContent=sc>=4?'Отличный результат в демонстрационном тесте.':sc>=3?'Хорошо. Повторите материалы каталога курсов.':'Есть что повторить: загляните в каталог курсов.';
+    $('#scT').textContent=sc>=4?'Отличный результат. Продолжите в боте: тренировка по всем 9 блокам.':sc>=3?'Хорошо. Закрепите результат в тренировке по разделам в боте.':'Есть что повторить: начните с тренировки по разделам в боте.';
     if(hasG&&!RM)gsap.fromTo('.score',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.8,ease:'back.out(2)'});return}
-  var Q=QS[qi];lock=false;tl2=20;
+  var Q=QS[qi];lock=false;tl2=QT;ord=shuffle([0,1,2,3]);$('#qSrc').textContent='';
   $('#qNum').textContent=(qi+1)+' / '+QS.length;$('#qText').textContent=Q.q;
   var box=$('#qOpts');box.classList.remove('lock');
-  box.innerHTML=Q.o.map(function(t,i){return '<button class="opt" data-i="'+i+'"><span>'+'АБВГ'[i]+'</span>'+t+'</button>'}).join('');
+  box.innerHTML=ord.map(function(k,i){return '<button class="opt" data-i="'+k+'"><span>'+'АБВГ'[i]+'</span>'+Q.o[k]+'</button>'}).join('');
   $$('.opt').forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.i)})});
   enter($('#qBody'));
-  clearInterval(tm);deadline=Date.now()+20000;tick();
+  clearInterval(tm);deadline=Date.now()+QT*1000;tick();
   tm=setInterval(function(){tl2=Math.max(0,(deadline-Date.now())/1000);tick();if(tl2<=0){pick(-1)}},100);
 }
-function tick(){var v=Math.max(0,tl2);$('#qTime').textContent=Math.ceil(v)+' с';$('#qBar').style.width=(v/20*100)+'%'}
+function tick(){var v=Math.max(0,tl2);$('#qTime').textContent=Math.ceil(v)+' с';$('#qBar').style.width=(v/QT*100)+'%'}
 function pick(i){
   if(lock)return;lock=true;clearInterval(tm);
   if(Date.now()>=deadline)i=-1;
   var Q=QS[qi],opts=$$('.opt');$('#qOpts').classList.add('lock');
   opts.forEach(function(button){button.disabled=true});
-  opts[Q.a].classList.add('ok');
-  if(i===Q.a)sc++;else if(i>=0)opts[i].classList.add('bad');
-  qi++;setTimeout(nextQ,1000);
+  var pos=function(k){return ord.indexOf(k)};opts[pos(Q.a)].classList.add('ok');
+  if(i===Q.a)sc++;else if(i>=0)opts[pos(i)].classList.add('bad');
+  $('#qSrc').textContent=(i===Q.a?'✓ Верно. ':i<0?'Время вышло. ':'✗ Неверно. ')+Q.s;
+  qi++;$('#qNext').classList.remove('hid');
 }
-function startQ(){qi=0;sc=0;show('#qStart',false);show('#qRes',false);show('#qBody',true);nextQ()}
+$('#qNext').addEventListener('click',function(){$('#qNext').classList.add('hid');nextQ()});
+function startQ(){$('#qNext').classList.add('hid');qi=0;sc=0;show('#qStart',false);show('#qRes',false);show('#qBody',true);nextQ()}
 $('#qGo').addEventListener('click',startQ);$('#qAgain').addEventListener('click',startQ);
 
 })();
