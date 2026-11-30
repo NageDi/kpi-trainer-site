@@ -779,7 +779,7 @@ function show(id,on){$(id).classList.toggle('hid',!on)}
 function enter(el){if(hasG&&!RM)gsap.fromTo(el,{x:40,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'})}
 function nextQ(){
   if(qi>=QS.length){clearInterval(tm);show('#qBody',false);show('#qRes',true);$('#sc').textContent=sc;
-    $('#scT').textContent=sc>=4?'Отличный результат. В боте — 239 вопросов с ответами по 9 блокам.':sc>=3?'Хорошо. Закрепите результат в тренировке по разделам в боте.':'Есть что повторить: начните с тренировки по разделам в боте.';
+    $('#scT').textContent=sc>=4?'Отличный результат. Продолжите в боте: тренировка по всем 9 блокам.':sc>=3?'Хорошо. Закрепите результат в тренировке по разделам в боте.':'Есть что повторить: начните с тренировки по разделам в боте.';
     if(hasG&&!RM)gsap.fromTo('.score',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.8,ease:'back.out(2)'});return}
   var Q=QS[qi];lock=false;tl2=QT;ord=shuffle([0,1,2,3]);$('#qSrc').textContent='';
   $('#qNum').textContent=(qi+1)+' / '+QS.length;$('#qText').textContent=Q.q;
