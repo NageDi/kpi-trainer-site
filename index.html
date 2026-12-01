@@ -41,6 +41,7 @@ nav a.on{background:var(--cu);color:#10262b}
 .tg:hover{background:var(--amb);box-shadow:0 10px 30px -10px var(--glow)}
 [data-theme=light] .tg{color:#fff}
 .tg .arr{transition:transform .4s var(--ease)}.tg:hover .arr{transform:translateX(4px)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;place-items:center;font-size:20px;line-height:1}
 .th{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .3s,transform .4s var(--ease)}
 .th:hover{border-color:var(--amb);transform:rotate(18deg)}
 .th svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -273,9 +274,15 @@ nav a{white-space:nowrap}
   .course{grid-template-columns:44px 1fr;gap:12px}.course .m{grid-column:2}
   .stats{gap:26px}
   .scroll-cue{display:none}
-  .tg.hd{display:none}
+  .tg.hd{display:inline-flex;padding:10px 16px;font-size:13px;white-space:nowrap}
+  .tg.hd .sm{display:none}
+  .burger{display:grid}
+  nav.open{display:flex;flex-direction:column;position:fixed;top:68px;left:16px;right:16px;border-radius:20px;padding:8px;gap:0;background:var(--bg);box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+  nav.open a{padding:14px 16px;font-size:16px;min-height:44px}
 }
 @media(max-width:620px){
+  .tg.hd .lg{display:none}.tg.hd .sm{display:inline}
+  .logo{font-size:14px;gap:8px}.logo img{width:28px;height:28px}.hr{gap:6px}.tg.hd{padding:10px 12px}.th,.burger{width:38px;height:38px}
   .bento{grid-template-columns:1fr}
   .c1,.c2,.c3,.c4,.c5{grid-column:span 1}
   #hero h1{font-size:clamp(30px,9vw,44px);overflow-wrap:anywhere}
@@ -305,7 +312,8 @@ button,a,summary{touch-action:manipulation}
       <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
     </button>
-    <a class="tg hd" href="#bot" data-magnet>Telegram-бот</a>
+    <a class="tg hd" href="https://t.me/kpi_agmk_bot" target="_blank" rel="noopener noreferrer" data-magnet><span class="lg">Telegram-бот</span><span class="sm">В бота</span></a>
+    <button class="burger" id="menuBtn" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
   </div>
 </header>
 
@@ -316,7 +324,7 @@ button,a,summary{touch-action:manipulation}
   <h1 id="h1">Подготовка к <em>KPI-тестированию</em></h1>
   <p class="lead">Тренируйтесь по тематическим разделам, повторяйте ошибки и следите за своим прогрессом в Telegram-боте.</p>
   <div class="hero-row">
-    <a class="tg" href="#bot" data-magnet>Открыть тренажёр <span class="arr">→</span></a>
+    <a class="tg" href="https://t.me/kpi_agmk_bot" target="_blank" rel="noopener noreferrer" data-magnet>Открыть тренажёр <span class="arr">→</span></a>
     <a class="ghost" href="#steps" data-magnet>Как это работает</a>
   </div>
   <div class="stats">
@@ -472,7 +480,7 @@ button,a,summary{touch-action:manipulation}
   </div>
 </section>
 </main>
-<footer><span>© ПрофНавигатор · Учебный проект</span><span>Учебный макет. Расчёт премии приведён для примера.</span></footer>
+<footer><span>© ПрофНавигатор · Учебный проект</span><span>Неофициальный учебный ресурс, не связан с АО «Алмалыкский ГМК». Расчёт премии приведён для примера.</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -494,6 +502,9 @@ var theme=savedTheme||(window.matchMedia('(prefers-color-scheme: light)').matche
 var applyGL=function(){};
 function setTheme(t){theme=t;root.setAttribute('data-theme',t);$('#themeBtn').setAttribute('aria-label',t==='dark'?'Включить светлую тему':'Включить тёмную тему');try{localStorage.setItem('agmk-theme',t)}catch(e){}applyGL()}
 setTheme(theme);
+(function(){var b=$('#menuBtn'),n=$('#nav');if(!b||!n)return;function close(){n.classList.remove('open');b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+n.addEventListener('click',function(e){if(e.target.tagName==='A')close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();
 $('#themeBtn').addEventListener('click',function(){setTheme(theme==='dark'?'light':'dark')});
 
 /* ---------- Smooth anchors ---------- */
