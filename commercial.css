@@ -1,0 +1,30 @@
+.language{display:flex;gap:2px;flex-shrink:0;border:1px solid var(--line);border-radius:10px;padding:2px}
+.language button{background:none;color:var(--mut);border:0;border-radius:7px;padding:6px;font:600 12px system-ui,sans-serif;cursor:pointer}
+.language button[aria-pressed="true"]{color:var(--bg);background:var(--amb)}
+.language button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
+[hidden]{display:none!important}
+
+#plans .plan-list,
+.legal-document [data-plan-list]{list-style:none;padding:0}
+#plans .plan-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin:24px 0}
+.plan-list li{padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-weight:600}
+#plans .calc-note{margin-top:12px}
+.commercial-footer{overflow-wrap:anywhere}
+.commercial-footer > div{display:grid;gap:6px}
+.commercial-footer a,.subscription-dialog a,.legal-document a,.legal-nav a{text-decoration:underline;text-underline-offset:3px}
+.seller-line{color:var(--mut)}
+
+.subscription-dialog{position:fixed;inset:0;margin:auto;width:min(100% - 24px,540px);max-height:calc(100% - 24px);overflow:auto;padding:clamp(17px,4vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink)}
+.subscription-dialog::backdrop{background:rgba(0,0,0,.72)}
+body:has(.subscription-dialog[open]){overflow:hidden}
+.subscription-dialog h2{font-size:clamp(1.1rem,4vw,1.45rem);margin:0;overflow-wrap:anywhere}
+.dialog-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}
+.dialog-heading button{min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:5px;line-height:1;font-size:24px}
+.subscription-dialog form,.payment-links{display:grid;gap:12px}
+.subscription-dialog select{width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.subscription-dialog .consent{display:flex;gap:10px;align-items:baseline;font-size:.9rem}
+.subscription-dialog .consent input{flex:none;accent-color:var(--amb)}
+.subscription-dialog [role=status]{font-size:.9rem;color:var(--hi)}
+.subscription-dialog [role=status]:empty{display:none}
+.subscription-dialog button:disabled{opacity:.65;cursor:default}
