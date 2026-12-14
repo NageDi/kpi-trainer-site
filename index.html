@@ -547,6 +547,8 @@ var root=document.documentElement;
 var state={m:0,k:1,kc:1,mx:0,my:0};
 var language='ru';
 try{if(localStorage.getItem('agmk-lang')==='uz')language='uz'}catch(e){}
+var linkLanguage=new URLSearchParams(location.search).get('lang');
+if(linkLanguage==='ru'||linkLanguage==='uz')language=linkLanguage;
 function tr(ru){return language==='uz' && typeof uz !== 'undefined' && Object.prototype.hasOwnProperty.call(uz,ru) ? uz[ru] : ru}
 var staticText=[];
 var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
