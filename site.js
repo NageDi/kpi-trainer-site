@@ -3,9 +3,7 @@
 const Site = {
   lang() { return document.documentElement.lang === 'uz' ? 'uz' : 'ru'; },
   planLabel(plan) {
-    if (this.lang() === 'uz') return plan.months + ' oy';
-    const plural = new Intl.PluralRules('ru').select(plan.months);
-    return plan.months + ' ' + ({ one: 'месяц', few: 'месяца', many: 'месяцев', other: 'месяца' })[plural];
+    return plan.days + (this.lang() === 'uz' ? ' kun' : ' дней');
   },
   price(plan) { return new Intl.NumberFormat(this.lang()).format(plan.amount) + ' UZS'; },
   botUrl(payload) {
@@ -14,17 +12,36 @@ const Site = {
     return url.href;
   },
   renderDetails() {
+    const seller = document.querySelector('.seller-line');
+    if (seller) seller.hidden = !SITE_CONFIG.PAY_API_BASE;
     document.querySelectorAll('[data-seller]').forEach(node => {
       const field = SITE_CONFIG.SELLER[node.dataset.seller];
-      node.textContent = typeof field === 'string' ? field : field[this.lang()];
+      const value = typeof field === 'string' ? field : field[this.lang()];
+      node.textContent = value.startsWith('[') ? (this.lang() === 'uz' ? 'Kelishilmoqda' : 'На согласовании') : value;
     });
     document.querySelectorAll('[data-bot]').forEach(link => { link.href = this.botUrl(); });
     document.querySelectorAll('[data-plan-list]').forEach(list => {
-      list.replaceChildren(...Object.values(SITE_CONFIG.PLANS).map(plan => {
+      list.replaceChildren(...Object.entries(SITE_CONFIG.PLANS).map(([id, plan]) => {
         const item = document.createElement('li');
         const price = document.createElement('strong');
         price.textContent = this.price(plan);
-        item.append(this.planLabel(plan) + (list.classList.contains('plan-list') ? '' : ' · '), price);
+        const cards = list.closest('#plans');
+        item.append(this.planLabel(plan) + (cards ? '' : ' · '), price);
+        if (cards) {
+          const base = SITE_CONFIG.PLANS['1m'];
+          const saving = base.amount * plan.days / base.days - plan.amount;
+          const summary = document.createElement('span');
+          const uz = this.lang() === 'uz';
+          summary.textContent = saving > 0
+            ? (uz ? 'Tejam ' : 'Экономия ') + this.price({amount: saving}).replace(/\s/g, '\u00a0')
+            : (uz ? 'Qisqa muddatli tayyorgarlik uchun' : 'Для короткой подготовки');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'tg';
+          button.dataset.openSubscription = id;
+          button.textContent = (uz ? 'Tanlash · ' : 'Выбрать · ') + this.planLabel(plan);
+          item.append(summary, button);
+        }
         return item;
       }));
     });

@@ -2,9 +2,10 @@
 <defs>
  <linearGradient id="ore" x2=".85" y2=".9"><stop stop-color="#ffdfaa"/><stop offset="1" stop-color="#f29a4b"/></linearGradient>
 </defs>
-<path fill="#101a24" d="M0 0H100V100H0Z"/>
+<rect width="100" height="100" rx="18" fill="#101a24"/>
+<g transform="translate(3 3) scale(.94)">
 <path fill="url(#ore)" d="M14 81V31L50 13 86 31 72 38 50 27 27 38V74Z"/>
-<path fill="#fff0d8" d="M34 71V42L50 34 66 42 53 49 50 48 47 49V64Z"/>
+<path fill="#fff0d8" d="M34 71V42L50 34 66 42 54 48 50 46 46 48V65Z"/>
 <path fill="#f5ae67" d="M73 45 86 38V81L73 74Z"/>
 <path fill="#bc713d" d="M54 55 66 49V71L54 65Z"/>
-</svg>
+</g></svg>

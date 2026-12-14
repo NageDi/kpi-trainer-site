@@ -3,11 +3,11 @@
 const SITE_CONFIG = {
   PAY_API_BASE: '', // Пусто для превью. Для рабочего сайта укажите '/api/pay'.
   BOT_USERNAME: 'kpi_agmk_bot',
-  // Ориентировочные цены. Перед запуском утвердите и синхронизируйте с API.
+  // Согласовано 14.12.2026. Срок указан в днях, сумма за весь срок в UZS.
   PLANS: {
-    '1m': { months: 1, amount: 49000 },
-    '3m': { months: 3, amount: 129000 },
-    '6m': { months: 6, amount: 229000 }
+    '1m': { days: 30, amount: 49000 },
+    '3m': { days: 90, amount: 129000 },
+    '6m': { days: 180, amount: 229000 }
   },
   SELLER: {
     name: { ru: '[УКАЗАТЬ ФИО / НАЗВАНИЕ]', uz: '[F.I.SH. / NOMINI KIRITING]' },

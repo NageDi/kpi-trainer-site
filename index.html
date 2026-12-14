@@ -454,7 +454,7 @@ button,a,summary{touch-action:manipulation}
       <span class="tag">Результат</span>
       <div class="score"><span id="sc">0</span><span style="font-size:.4em;color:var(--mut)"> / 5</span></div>
       <p class="lead" id="scT"></p>
-      <button class="tg" id="qAgain">Пройти ещё раз</button>
+      <div class="hero-row"><a class="tg" href="#plans">Выбрать подписку <span class="arr">→</span></a><button class="ghost" id="qAgain">Пройти ещё раз</button></div>
     </div>
   </div>
 </section>
@@ -469,7 +469,7 @@ button,a,summary{touch-action:manipulation}
         <li>Учебный экзамен и работа над ошибками</li>
         <li>Быстрая серия из разных разделов</li>
         <li>Прогресс и выбор русского или узбекского языка</li>
-        <li>Закрытая Telegram-группа по подписке</li>
+        <li>Возврат к незавершённому занятию</li>
       </ul>
       <a class="tg rv" data-bot href="#bot" target="_blank" rel="noopener noreferrer">Открыть Telegram-бота <span class="arr">→</span></a>
     </div>
@@ -482,12 +482,11 @@ button,a,summary{touch-action:manipulation}
 </section>
 
 <section id="plans" class="solid alt">
-  <h2>Платная подписка</h2>
-  <p class="lead">Полный доступ к тренажёру, учебному экзамену и закрытой Telegram-группе на выбранный срок.</p>
+  <h2>Выберите срок подписки</h2>
+  <p class="lead">Во всех тарифах доступны тренировки, пробный экзамен и разбор ошибок в Telegram-боте.</p>
   <ul class="plan-list" data-plan-list></ul>
-  <p class="calc-note" data-preview-only>Цены ориентировочные. Оплата в режиме предпросмотра недоступна.</p>
-  <button class="tg" type="button" data-open-subscription>Выбрать подписку</button>
-  <p class="calc-note">Оплата через Click. Скоро: Payme и Uzum.</p>
+  <p class="calc-note" data-preview-only>Предпросмотр. Приём платежей ещё не подключён.</p>
+  <p class="calc-note">Один платёж за весь срок. Автоматического продления нет. Экономия рассчитана по сравнению с оплатой каждых 30 дней отдельно.</p>
 </section>
 
 <section id="faq" class="solid alt">
@@ -513,7 +512,7 @@ button,a,summary{touch-action:manipulation}
     <span>ПрофНавигатор — независимый сервис самоподготовки. Проект не связан с АГМК и другими работодателями.</span>
     <div><a href="offer.html">Публичная оферта</a> · <a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
-  <div class="seller-line">
+  <div class="seller-line" hidden>
     <div><strong>Исполнитель</strong> · <span data-seller="name"></span> · <span data-seller="status"></span> · <span data-seller="taxId"></span> · <span data-seller="address"></span></div>
     <div><strong>Поддержка</strong> · <span data-seller="email"></span> · <span data-seller="phone"></span> · <span data-seller="telegram"></span></div>
   </div>
@@ -532,7 +531,11 @@ button,a,summary{touch-action:manipulation}
     <div id="payment-status" role="status"></div>
     <button class="tg" type="submit">Создать заказ для оплаты в Click</button>
     <div id="payment-links" class="payment-links" hidden>
+      <strong id="order-number"></strong>
+      <a id="ticket" download>Сохранить ссылку активации</a>
+      <small>Сохраните файл до оплаты. Ссылка предназначена только для вас.</small>
       <a id="click-link" target="_blank" rel="noopener noreferrer">Перейти к оплате в Click</a>
+      <button id="check-order" type="button">Проверить оплату</button>
       <a id="payment-bot-link" target="_blank" rel="noopener noreferrer">Открыть бота по ссылке заказа</a>
     </div>
   </form>
