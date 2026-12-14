@@ -128,3 +128,4 @@ h2{font-size:clamp(34px,4.4vw,72px);max-width:21ch}
 #courses .course:hover{background:var(--glow)}
 #steps .step{border-radius:10px}
 @media(max-width:860px){#plans .plan-list{grid-template-columns:1fr}#plans .plan-list li{gap:9px}#plans .plan-list li span{margin-bottom:5px}}
+@media(min-width:701px){#hero .hero-row,#hero .calc-note,#hero .stats{max-width:49vw}#hero .sample{z-index:2}}

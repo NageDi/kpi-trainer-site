@@ -19,7 +19,7 @@ const Site = {
       const value = typeof field === 'string' ? field : field[this.lang()];
       node.textContent = value.startsWith('[') ? (this.lang() === 'uz' ? 'Kelishilmoqda' : 'На согласовании') : value;
     });
-    document.querySelectorAll('[data-bot]').forEach(link => { link.href = this.botUrl(); });
+    document.querySelectorAll('[data-bot]').forEach(link => { link.href = this.botUrl('lang_' + this.lang()); });
     document.querySelectorAll('[data-plan-list]').forEach(list => {
       list.replaceChildren(...Object.entries(SITE_CONFIG.PLANS).map(([id, plan]) => {
         const item = document.createElement('li');

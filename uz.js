@@ -1,4 +1,7 @@
 const uz = {
+  "Тестовая версия тренажёра на русском и узбекском. Пройдите демотест и откройте Telegram-бота. Оплата отключена.": "Trenajyorning rus va oʻzbek tillaridagi sinov versiyasi. Demo testni yeching va Telegram botini oching. Toʻlov oʻchirilgan.",
+  "Тестовая версия · Оплата отключена": "Sinov versiyasi · Toʻlov oʻchirilgan",
+  "В Telegram нажмите «Начать». Для смены языка отправьте команду /lang. Доступ к разделам зависит от вашей учётной записи.": "Telegramda «Boshlash» tugmasini bosing. Tilni oʻzgartirish uchun /lang buyrugʻini yuboring. Boʻlimlarga kirish huquqi hisobingizga bogʻliq.",
   "Проверить оплату": "Toʻlovni tekshirish",
   "Возврат к незавершённому занятию": "Tugallanmagan mashqni davom ettirish",
   "Во всех тарифах доступны тренировки, пробный экзамен и разбор ошибок в Telegram-боте.": "Barcha tariflarda Telegram-bot orqali mashqlar, sinov imtihoni va xatolar tahlili mavjud.",
@@ -55,7 +58,6 @@ const uz = {
   "цифровые системы предприятия": "korxonaning raqamli tizimlari",
   "Учебный пример расчёта надбавки": "Ustama hisoblashning oʻquv namunasi",
   "Доступные действия после активации подписки:": "Obuna faollashgandan keyingi amallar:",
-  "Независимый тренажёр для ИТР Узбекистана. Мини-демо на сайте, полный доступ в Telegram по подписке.": "Oʻzbekiston muhandis-texnik xodimlari uchun mustaqil trenajyor. Saytda namuna, Telegramda obuna orqali toʻliq kirish.",
   "ПрофНавигатор": "ProfNavigator",
   "Как работает": "Qanday ishlaydi",
   "Как это работает": "Qanday ishlaydi",
