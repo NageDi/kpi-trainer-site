@@ -22,7 +22,9 @@ const Site = {
     document.querySelectorAll('[data-plan-list]').forEach(list => {
       list.replaceChildren(...Object.values(SITE_CONFIG.PLANS).map(plan => {
         const item = document.createElement('li');
-        item.textContent = this.planLabel(plan) + ' · ' + this.price(plan);
+        const price = document.createElement('strong');
+        price.textContent = this.price(plan);
+        item.append(this.planLabel(plan) + (list.classList.contains('plan-list') ? '' : ' · '), price);
         return item;
       }));
     });
@@ -31,3 +33,17 @@ const Site = {
     });
   }
 };
+
+document.addEventListener('DOMContentLoaded', () => {
+  const options = document.querySelector('.sample-options');
+  if (!options) return;
+  const results = document.querySelectorAll('.sample-result span');
+  options.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      options.classList.add('answered');
+      for (const choice of options.children) choice.setAttribute('aria-pressed', String(choice === button));
+      const answer = button.hasAttribute('data-correct') ? 1 : 2;
+      results.forEach((line, i) => { line.hidden = i !== answer; });
+    });
+  });
+});

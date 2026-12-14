@@ -13,7 +13,7 @@
 <meta property="og:title" content="ПрофНавигатор — подготовка к KPI-тестированию">
 <meta property="og:description" content="Независимый тренажёр для ИТР Узбекистана. Мини-демо на сайте, полный доступ в Telegram по подписке.">
 <meta property="og:image" content="https://nagedi.github.io/kpi-trainer-site/img/quarry-pit.jpg">
-<meta name="theme-color" content="#0d2227">
+<meta name="theme-color" content="#101a24">
 <link rel="icon" type="image/png" href="img/brand-mark-64.png">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="assets/fonts.css">
@@ -214,18 +214,13 @@ details p{color:var(--mut);margin-top:12px;max-width:60ch;animation:fadeUp .5s v
 
 footer{padding:30px clamp(16px,6vw,96px);background:var(--bg);border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
 
-/* cursor */
-#cur,#cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:50%;display:none}
-#cur{width:8px;height:8px;background:var(--amb);margin:-4px 0 0 -4px}
-#cur2{width:38px;height:38px;border:1px solid var(--amb);margin:-19px 0 0 -19px;transition:width .3s,height .3s,margin .3s,background .3s}
-#cur2.h{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(166,201,184,.12)}
-@media(hover:hover) and (pointer:fine) and (min-width:900px){body.cc,body.cc *{cursor:none!important}body.cc #cur,body.cc #cur2{display:block}}
 
-/* ---- design pass 2 ---- */
+
+/* Фон и фактура */
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 #hero::before{content:'';position:absolute;right:-12vw;top:8vh;width:min(70vw,860px);height:min(70vw,860px);border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 62%);filter:blur(24px);pointer-events:none;z-index:0;animation:breathe 10s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.08) translate(-2%,2%)}}
-#hero>*:not(.scroll-cue):not(.hero-photo){position:relative;z-index:1}
+#hero>*:not(.sample):not(.hero-photo){position:relative;z-index:1}
 .hero-photo{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:grayscale(.35) contrast(1.05) brightness(.5);animation:kb 26s ease-in-out infinite alternate;transform-origin:70% 40%}
 .hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,rgba(0,0,0,0) 65%),linear-gradient(0deg,var(--bg) 4%,transparent 45%)}
@@ -304,24 +299,24 @@ nav a{white-space:nowrap}
 button,a,summary{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}}
 </style>
+<link rel="stylesheet" href="identity.css">
 </head>
 <body>
-<div id="cur"></div><div id="cur2"></div>
 <div id="progress"></div>
 <canvas id="gl"></canvas>
 
 <header>
-  <a href="#hero" class="logo" data-magnet><img class="brand-mark" alt="" src="img/brand-mark.png">ПрофНавигатор</a>
+  <a href="#hero" class="logo"><img class="brand-mark" alt="" src="img/monogram.svg">ПрофНавигатор</a>
   <nav id="nav">
     <a href="#steps">Как работает</a><a href="#features">Возможности</a><a href="#calc">Калькулятор</a><a href="#courses">Курсы</a><a href="#quiz">Тест</a><a href="#bot">Бот</a><a href="#plans">Тарифы</a><a href="#faq">FAQ</a>
   </nav>
   <div class="hr">
     <div class="language" role="group" aria-label="Язык сайта"><button type="button" data-lang="ru" lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="uz" lang="uz" aria-pressed="false">UZ</button></div>
-    <button class="th" id="themeBtn" data-magnet aria-label="Включить светлую тему">
+    <button class="th" id="themeBtn" aria-label="Включить светлую тему">
       <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
     </button>
-    <a class="tg hd" data-bot href="#bot" target="_blank" rel="noopener noreferrer" data-magnet><span class="lg">Telegram-бот</span><span class="sm">В бота</span></a>
+    <a class="tg hd" data-bot href="#bot" target="_blank" rel="noopener noreferrer"><span class="lg">Telegram-бот</span><span class="sm">В бота</span></a>
     <button class="burger" id="menuBtn" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
   </div>
 </header>
@@ -329,20 +324,32 @@ button,a,summary{touch-action:manipulation}
 <main>
 <section id="hero">
   <div class="hero-photo" aria-hidden="true"><img src="img/quarry-pit.jpg" alt=""></div>
-  <span class="tag">Для инженерно-технических работников промышленных предприятий Узбекистана</span>
+  <article class="sample" aria-labelledby="sample-title">
+    <div class="sample-top"><img src="img/monogram.svg" alt=""><span>Пример задания</span><span>KPI</span></div>
+    <h2 id="sample-title">Цех изготовил 680 деталей при плане 800. На сколько процентов выполнен план?</h2>
+    <div class="sample-options">
+      <button type="button"><span>A</span>80 %</button>
+      <button type="button" data-correct><span>B</span>85 %</button>
+      <button type="button"><span>C</span>90 %</button>
+    </div>
+    <div class="sample-result" role="status">
+      <span>Выберите ответ, чтобы увидеть расчёт</span>
+      <span hidden>Верно! 680 ÷ 800 × 100 = 85 %.</span>
+      <span hidden>Правильный ответ — 85 %. Делим 680 на 800 и умножаем на 100.</span>
+    </div>
+  </article>
+  <span class="tag">Для инженеров и технических специалистов Узбекистана</span>
   <h1 id="h1">Подготовка к <em>KPI-тестированию</em></h1>
-  <p class="lead">Независимый тренажёр для самоподготовки. Полный тренажёр, учебный экзамен и закрытая Telegram-группа доступны по платной подписке.</p>
+  <p class="lead">Тренируйтесь по темам, разбирайте ошибки и сдавайте пробный экзамен в Telegram.</p>
   <div class="hero-row">
-    <a class="tg" href="#plans" data-magnet>Выбрать подписку <span class="arr">→</span></a>
-    <a class="ghost" href="#steps" data-magnet>Как это работает</a>
+    <a class="tg" href="#quiz">Пройти демотест <span class="arr">→</span></a>
+    <a class="ghost" href="#plans">Тарифы</a>
   </div>
   <div class="stats">
-    <div><b data-count="268">268</b><span>вопросов в банке</span></div>
-    <div><b data-count="239">239</b><span>вопросов с ответами</span></div>
-    <div><b data-count="9">9</b><span>тематических блоков</span></div>
-    <div><b data-count="2">2</b><span>языка: русский и узбекский</span></div>
+    <div><b>5</b><span>вопросов в демотесте</span></div>
+    <div><b>30</b><span>секунд на вопрос</span></div>
+    <div><b>RU / UZ</b><span>языки тренажёра</span></div>
   </div>
-  <div class="scroll-cue"><i></i>Прокрутите</div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -384,7 +391,7 @@ button,a,summary{touch-action:manipulation}
 
 <section id="features" class="solid">
   <span class="tag rv">02 — Возможности</span>
-  <h2 class="rv">Всё в одном боте</h2>
+  <h2 class="rv">Как заниматься на сайте и в боте</h2>
   <div class="bento">
     <div class="card c1 rv"><span class="ic">01</span><h3>Тренировка</h3><p>Выберите раздел и отвечайте на 10 вопросов. Разбор и источник показываются после каждого ответа.</p>
       <div class="pill-row"><span class="pill">случайный порядок</span><span class="pill">сначала новые вопросы</span></div></div>
@@ -393,7 +400,7 @@ button,a,summary{touch-action:manipulation}
     <div class="card c4 rv"><span class="ic">04</span><h3>Быстрая серия</h3><p>10 вопросов из разных разделов без выбора темы.</p></div>
     <div class="card c5 rv"><div><span class="ic">05</span><h3>Прогресс и язык</h3><p>Освоенность по каждому разделу и итог последнего экзамена. Интерфейс на русском и узбекском.</p></div>
       <div class="pill-row"><span class="pill">RU</span><span class="pill">Oʻzbekcha</span></div></div>
-    <div class="card c5 rv"><div><h3>Справка и калькулятор надбавки</h3><p>Справка объясняет режимы. Калькулятор бота помогает оценить надбавку по введённым данным.</p></div></div>
+    <div class="card c5 rv"><div><span class="ic">06</span><h3>Учебный калькулятор</h3><p>На сайте можно менять исходные данные и следить за пересчётом учебного примера.</p></div></div>
   </div>
 </section>
 
@@ -429,11 +436,11 @@ button,a,summary{touch-action:manipulation}
 
 <section id="quiz" class="solid alt">
   <span class="tag rv">05 — Демо-тест <span class="demo">ДЕМО</span></span>
-  <h2 class="rv">Пять демонстрационных вопросов, по 30 секунд на каждый</h2>
+  <h2 class="rv">Проверьте себя</h2>
   <div class="quiz rv">
     <div id="qStart">
-      <p class="lead" style="margin-top:0">После ответа появится пояснение. Результат учебного теста доступен до закрытия страницы.</p>
-      <button class="tg" id="qGo" data-magnet>Начать тест <span class="arr">→</span></button>
+      <p class="lead" style="margin-top:0">В тесте пять вопросов. На каждый ответ даётся 30 секунд. После ответа появится пояснение.</p>
+      <button class="tg" id="qGo">Начать тест <span class="arr">→</span></button>
     </div>
     <div id="qBody" class="hid">
       <div class="qtop"><span id="qNum">1 / 5</span><span id="qTime">30 с</span></div>
@@ -447,7 +454,7 @@ button,a,summary{touch-action:manipulation}
       <span class="tag">Результат</span>
       <div class="score"><span id="sc">0</span><span style="font-size:.4em;color:var(--mut)"> / 5</span></div>
       <p class="lead" id="scT"></p>
-      <button class="tg" id="qAgain" data-magnet>Пройти ещё раз</button>
+      <button class="tg" id="qAgain">Пройти ещё раз</button>
     </div>
   </div>
 </section>
@@ -460,15 +467,15 @@ button,a,summary{touch-action:manipulation}
       <ul class="feat rv">
         <li>Тренировка по тематическим разделам</li>
         <li>Учебный экзамен и работа над ошибками</li>
-        <li>Быстрая серия, справка и калькулятор надбавки</li>
+        <li>Быстрая серия из разных разделов</li>
         <li>Прогресс и выбор русского или узбекского языка</li>
         <li>Закрытая Telegram-группа по подписке</li>
       </ul>
-      <a class="tg rv" data-bot href="#bot" target="_blank" rel="noopener noreferrer" data-magnet>Открыть Telegram-бота <span class="arr">→</span></a>
+      <a class="tg rv" data-bot href="#bot" target="_blank" rel="noopener noreferrer">Открыть Telegram-бота <span class="arr">→</span></a>
     </div>
     <div class="rv">
       <div class="phone"><div class="chat" id="chat" aria-label="Пример диалога с ботом">
-        <div class="hd">Демонстрация диалога с ботом</div>
+        <div class="hd"><img src="img/monogram.svg" alt="">ПрофНавигатор</div>
       </div></div>
     </div>
   </div>
@@ -569,7 +576,7 @@ if(hasG)gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- Theme ---------- */
 var savedTheme=null; try{savedTheme=localStorage.getItem('agmk-theme')}catch(e){}
-var theme=savedTheme||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+var theme=savedTheme||'dark';
 var applyGL=function(){};
 function setTheme(t){theme=t;root.setAttribute('data-theme',t);$('#themeBtn').setAttribute('aria-label',tr(t==='dark'?'Включить светлую тему':'Включить тёмную тему'));try{localStorage.setItem('agmk-theme',t)}catch(e){}applyGL()}
 setTheme(theme);
@@ -705,24 +712,12 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 
-/* ---------- Counters ---------- */
-function countUp(el){
-  var target=+el.getAttribute('data-count');if(!isFinite(target))return;
-  if(RM||!hasG){el.textContent=target;return}
-  var o={v:0};gsap.to(o,{v:target,duration:1.8,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)}});
-}
-if(hasG&&!RM){
-  var io2=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){countUp(en.target);io2.unobserve(en.target)}})},{threshold:.6}):null;
-  $$('[data-count]').forEach(function(el){io2?io2.observe(el):countUp(el)});
-}
-
 /* ---------- Motion: intro + scroll ---------- */
 if(hasG&&!RM){
   var tl=gsap.timeline({defaults:{ease:'power4.out'}});
-  tl.from('#h1',{yPercent:110,duration:1.2,stagger:.08,delay:.15})
-    .from('#hero .tag,#hero .lead,#hero .hero-row,#hero .stats,.scroll-cue',{y:30,opacity:0,duration:1,stagger:.1,ease:'power3.out'},'-=.8');
+  tl.from('#h1',{y:18,opacity:0,duration:.7})
+    .from('#hero .tag,#hero .lead,#hero .hero-row,#hero .stats',{y:12,opacity:0,duration:.55,stagger:.05,ease:'power3.out'},'-=.5');
   $$('.rv').forEach(function(el){gsap.fromTo(el,{y:44,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}})});
-  gsap.to('#hero h1',{yPercent:-16,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.marquee .track',{xPercent:-8,ease:'none',scrollTrigger:{trigger:'.marquee',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.to('.calc-hint',{yPercent:-40,ease:'none',scrollTrigger:{trigger:'#calc',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.utils.toArray('.card').forEach(function(c,idx){gsap.fromTo(c,{y:60,opacity:0},{y:0,opacity:1,duration:.9,delay:(idx%3)*.08,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 92%',once:true}})});
@@ -760,20 +755,6 @@ if(hasG&&!RM){
 /* ---------- Mouse spotlight on cards/courses ---------- */
 function spot(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})}
 $$('.card').forEach(spot);
-
-/* ---------- Cursor ---------- */
-if(!MOB&&!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
-  document.body.classList.add('cc');
-  var c1=$('#cur'),c2=$('#cur2'),cx=0,cy=0,rx=0,ry=0,mg=null;
-  addEventListener('pointermove',function(e){cx=e.clientX;cy=e.clientY;
-    if(mg){var r=mg.getBoundingClientRect();mg.style.transform='translate('+((cx-(r.left+r.width/2))*.25)+'px,'+((cy-(r.top+r.height/2))*.35)+'px)'}});
-  $$('a,button,summary,input[type=range],[data-magnet]').forEach(function(el){
-    el.addEventListener('pointerenter',function(){c2.classList.add('h');if(el.hasAttribute('data-magnet'))mg=el});
-    el.addEventListener('pointerleave',function(){c2.classList.remove('h');if(mg===el){el.style.transition='transform .4s';el.style.transform='';setTimeout(function(){el.style.transition=''},400);mg=null}});
-  });
-  (function cl(){requestAnimationFrame(cl);rx+=(cx-rx)*.16;ry+=(cy-ry)*.16;
-    c1.style.transform='translate('+cx+'px,'+cy+'px)';c2.style.transform='translate('+rx+'px,'+ry+'px)'})();
-}
 
 /* ---------- Calculator ---------- */
 var fmt=new Intl.NumberFormat('ru');
@@ -825,12 +806,9 @@ function renderTabs(){
 function renderChat(){
   var chat=$('#chat');if(!chat)return;
   var script=[
-    {f:'me',t:'/start'},
-    {f:'bot',t:'Выберите язык: Русский / Oʻzbekcha'},
-    {f:'me',t:'Русский'},
-    {f:'bot',t:'Доступные действия после активации подписки:',kb:['Быстрая серия','Тренировка','Экзамен','Мои ошибки','Прогресс']},
-    {f:'me',t:'Тренировка'},
-    {f:'bot',t:'Раздел «Охрана труда». Вопрос 1 из 10:',kb:['A','B','C','D']}
+    {f:'me',t:'/menu'},
+    {f:'bot',t:'Начните с быстрой серии по разным темам. Для занятий по одному разделу выберите «Тренировка».',
+     kb:['Быстрая серия','Тренировка','Экзамен','Мои ошибки','Прогресс','Справка','Подписка']}
   ];
   function add(item){
     var d=document.createElement('div');d.className='msg '+(item.f==='me'?'me':'bot');d.textContent=tr(item.t);
@@ -854,7 +832,7 @@ var QT=30,qi=0,sc=0,tm=null,tl2=QT,ord=[],deadline=0,lock=false,answer=null;
 function show(id,on){$(id).classList.toggle('hid',!on)}
 function enter(el){if(hasG&&!RM)gsap.fromTo(el,{x:40,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'})}
 function resultMessage(){
-  $('#scT').textContent=tr(sc>=4?'Отличный результат. Продолжите в боте: тренировка по всем 9 блокам.':sc>=3?'Хорошо. Закрепите результат в тренировке по разделам в боте.':'Есть что повторить: начните с тренировки по разделам в боте.');
+  $('#scT').textContent=tr(sc>=4?'Отличный результат. Продолжите тренировку в боте.':sc>=3?'Хорошо. Закрепите результат в тренировке по разделам в боте.':'Есть что повторить: начните с тренировки по разделам в боте.');
 }
 function renderQuestion(){
   var Q=QS[qi];
