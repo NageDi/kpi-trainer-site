@@ -48,6 +48,9 @@ const Site = {
     document.querySelectorAll('[data-preview-only]').forEach(node => {
       node.hidden = Boolean(SITE_CONFIG.PAY_API_BASE.trim());
     });
+    document.querySelectorAll('[data-live-only]').forEach(node => {
+      node.hidden = !SITE_CONFIG.PAY_API_BASE.trim();
+    });
   }
 };
 

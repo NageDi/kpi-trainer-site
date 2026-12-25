@@ -54,6 +54,7 @@ const uz = {
   "Для инженерно-технических работников промышленных предприятий Узбекистана": "Oʻzbekiston sanoat korxonalarining muhandis-texnik xodimlari uchun",
   "Карьер на фотографии иллюстрирует производственную среду, для которой подобраны учебные темы.": "Suratdagi karyer oʻquv mavzulari tanlangan ishlab chiqarish muhitini aks ettiradi.",
   "Пять демонстрационных вопросов, по 30 секунд на каждый": "Beshta namuna savol. Har biri uchun 30 soniya.",
+  "Сейчас идёт бесплатное тестирование: откройте бота по кнопке на этой странице и нажмите «Начать». Оплата пока отключена.": "Hozir bepul sinov davom etmoqda: shu sahifadagi tugma orqali botni oching va «Boshlash» tugmasini bosing. Toʻlov hozircha oʻchirilgan.",
   "Выберите тариф и оплатите подписку через Click. Затем откройте бота по ссылке из заказа, чтобы получить доступ.": "Tarifni tanlang va obuna uchun Click orqali toʻlang. Kirish huquqini olish uchun buyurtmadagi havola orqali botni oching.",
   "цифровые системы предприятия": "korxonaning raqamli tizimlari",
   "Учебный пример расчёта надбавки": "Ustama hisoblashning oʻquv namunasi",
