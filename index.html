@@ -23,6 +23,7 @@
 </head>
 <body>
 
+<div id="progress" aria-hidden="true"></div>
 <header>
   <a href="#hero" class="logo"><img alt="" src="img/monogram.svg">ПрофНавигатор</a>
   <nav id="nav">
@@ -73,6 +74,11 @@
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Труд, оплата и нормирование</span><span>Охрана труда</span><span>Физика</span><span>Электротехника</span><span>Промышленность</span><span>Стандарты ISO</span><span>Цифровизация</span><span>Бюджетирование и планирование</span><span>Ценообразование и затраты</span>
+  <span>Труд, оплата и нормирование</span><span>Охрана труда</span><span>Физика</span><span>Электротехника</span><span>Промышленность</span><span>Стандарты ISO</span><span>Цифровизация</span><span>Бюджетирование и планирование</span><span>Ценообразование и затраты</span>
+</div></div>
+
 <section id="courses">
   <div class="wrap split">
     <div class="rv">
@@ -80,7 +86,7 @@
       <p class="sub">Учите слабую тему отдельно или берите быструю серию из всех разделов сразу.</p>
       <p class="note">Ответы составлены нами, а не работодателем. Часть из них ещё сверяется с первоисточниками — в боте они помечены.</p>
     </div>
-    <ul class="map rv">
+    <ul class="map">
       <li style="--n:56"><span>Труд, оплата и нормирование</span><b>56</b></li>
       <li style="--n:27"><span>Охрана труда и промышленная безопасность</span><b>27</b></li>
       <li style="--n:20"><span>Ценообразование и затраты</span><b>20</b></li>
@@ -94,6 +100,14 @@
   </div>
 </section>
 
+<div id="quarry">
+  <figure class="pb-frame">
+    <img src="img/quarry-pit.jpg" alt="Карьер АГМК: открытые горные работы" loading="lazy">
+    <p class="pb-title">Открытые горные работы</p>
+    <figcaption>Фото: АГМК · agmk.uz</figcaption>
+  </figure>
+</div>
+
 <section id="bot" class="band">
   <div class="wrap modes">
     <div class="rv">
@@ -106,7 +120,7 @@
         <button type="button" role="tab" aria-selected="false" data-screen="prog"><b>Прогресс</b><span>Сколько освоено в каждом разделе и результат последнего экзамена.</span></button>
       </div>
     </div>
-    <figure class="phone rv">
+    <figure class="phone">
       <div class="chat">
         <div class="chat-head"><img src="img/monogram.svg" alt=""><span>ПрофНавигатор</span></div>
         <div id="screen" aria-live="polite"></div>
@@ -118,9 +132,9 @@
 
 <section id="calc">
   <div class="wrap">
-    <h2 class="rv">Учебный пример расчёта надбавки</h2>
+    <h2>Учебный пример расчёта надбавки</h2>
     <p class="sub rv">Условная формула умножает оклад, базу и среднее трёх показателей. Правила расчёта надбавки уточняйте у работодателя. Введённые данные остаются на устройстве.</p>
-    <div class="calc rv">
+    <div class="calc">
       <div class="calc-form">
         <label for="sal">Оклад, сум</label>
         <input type="number" id="sal" value="10000000" min="0" step="100000">
@@ -150,7 +164,7 @@
 
 <section id="plans" class="band">
   <div class="wrap">
-    <h2 class="rv">Выберите срок подписки</h2>
+    <h2>Выберите срок подписки</h2>
     <p class="sub rv">Во всех тарифах доступны тренировки, пробный экзамен и разбор ошибок в Telegram-боте.</p>
     <ul class="plan-list" data-plan-list></ul>
     <p class="note" data-preview-only>Предпросмотр. Приём платежей ещё не подключён.</p>
@@ -160,7 +174,7 @@
 
 <section id="faq">
   <div class="wrap split">
-    <h2 class="rv">Частые вопросы</h2>
+    <h2>Частые вопросы</h2>
     <div class="rv">
       <details><summary>Как начать заниматься?</summary><p data-preview-only>Сейчас идёт бесплатное тестирование: откройте бота по кнопке на этой странице и нажмите «Начать». Оплата пока отключена.</p><p data-live-only hidden>Выберите тариф и оплатите подписку через Click. Затем откройте бота по ссылке из заказа, чтобы получить доступ.</p></details>
       <details><summary>Это настоящие вопросы теста?</summary><p>Бот тренирует по темам KPI-тестирования. Варианты ответов составлены нами, в настоящем тесте они могут отличаться.</p></details>
@@ -220,6 +234,8 @@
 <script src="uz.js"></script>
 <script src="app.js"></script>
 <script src="subscription.js"></script>
+<script src="assets/gsap-3.13.0.min.js"></script>
+<script src="assets/scroll-trigger-3.13.0.min.js"></script>
 <script src="motion.js"></script>
 <script src="assets/three-r128.min.js"></script>
 <script src="scene.js"></script>

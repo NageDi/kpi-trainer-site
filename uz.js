@@ -151,5 +151,7 @@ const uz = {
   "Разобрать ошибки": "Xatolarni koʻrish",
   "Прогресс по разделам": "Boʻlimlar boʻyicha natijalar",
   "Оклад": "Maosh",
-  "Какова нормальная продолжительность рабочего времени?": "Ish vaqtining normal davomiyligi qancha?"
+  "Какова нормальная продолжительность рабочего времени?": "Ish vaqtining normal davomiyligi qancha?",
+  "Открытые горные работы": "Ochiq kon ishlari",
+  "Фото: АГМК · agmk.uz": "Surat: OKMK · agmk.uz"
 };
