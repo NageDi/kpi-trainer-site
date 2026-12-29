@@ -20,6 +20,13 @@
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="commercial.css">
 <link rel="stylesheet" href="design.css">
+<style>
+#hero .word-in{display:inline-flex;max-width:100%;align-items:center;gap:11px;margin:20px 0 0;padding:2px 0;text-decoration:none;color:var(--cu);font:inherit;line-height:1.25;font-weight:600;font-size:16px}
+#hero .word-in:hover .word-txt{text-decoration:underline;text-underline-offset:4px}
+#hero .word-in .word-logo{border:1px solid currentColor;border-radius:6px;font-size:17px;font-weight:700;padding:6px 7px}
+#hero .word-in small{display:block;color:var(--mut);font-size:13px;font-weight:450;margin-top:3px}
+html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-in [lang="uz"]{display:none}
+</style>
 </head>
 <body>
 
@@ -51,6 +58,7 @@
         <a class="tg" data-bot href="#bot" target="_blank" rel="noopener noreferrer">Открыть бота <span aria-hidden="true">→</span></a>
         <a class="ghost" href="#courses">Что внутри</a>
       </div>
+      <a class="word-in" href="https://nagedi.github.io/dvazhdy-dva/word/?from=prof"><span class="word-logo" aria-hidden="true">W</span><span class="word-txt"><span lang="ru">Проверить и перевести Word<small>EN · RU · UZ &nbsp; / &nbsp; Три варианта письма</small></span><span lang="uz">Word hujjatini tekshirish va tarjima qilish<small>EN · RU · UZ &nbsp; / &nbsp; Uch xil yozuv</small></span></span><span aria-hidden="true">→</span></a>
       <p class="note" data-preview-only>Тестовая версия · Оплата отключена</p>
     </div>
 
