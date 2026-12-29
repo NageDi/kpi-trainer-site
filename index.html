@@ -13,29 +13,24 @@
 <meta property="og:title" content="ПрофНавигатор — подготовка к KPI-тестированию">
 <meta property="og:description" content="Тестовая версия тренажёра на русском и узбекском. Пройдите демотест и откройте Telegram-бота. Оплата отключена.">
 <meta property="og:image" content="https://nagedi.github.io/kpi-trainer-site/img/quarry-pit.jpg">
-<meta name="theme-color" content="#101a24">
-<link rel="icon" type="image/png" href="img/brand-mark-64.png">
+<meta name="theme-color" content="#0d2227">
+<link rel="icon" type="image/svg+xml" href="img/monogram.svg">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="commercial.css">
-<link rel="stylesheet" href="design.css">
-<style>
-#hero .word-in{display:inline-flex;max-width:100%;align-items:center;gap:11px;margin:20px 0 0;padding:2px 0;text-decoration:none;color:var(--cu);font:inherit;line-height:1.25;font-weight:600;font-size:16px}
-#hero .word-in:hover .word-txt{text-decoration:underline;text-underline-offset:4px}
-#hero .word-in .word-logo{border:1px solid currentColor;border-radius:6px;font-size:17px;font-weight:700;padding:6px 7px}
-#hero .word-in small{display:block;color:var(--mut);font-size:13px;font-weight:450;margin-top:3px}
-html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-in [lang="uz"]{display:none}
-</style>
+<link rel="preload" as="image" type="image/webp" media="(max-width: 780px)" href="img/open-mobile.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(min-width: 781px)" href="img/open.webp" fetchpriority="high">
+<link rel="stylesheet" href="malachite.css">
 </head>
 <body>
 
+<div id="progress" aria-hidden="true"></div>
 <header>
   <a href="#hero" class="logo"><img alt="" src="img/monogram.svg">ПрофНавигатор</a>
   <nav id="nav">
-    <a href="#courses">Разделы</a><a href="#bot">Режимы</a><a href="#calc">Калькулятор</a><a href="#plans">Тарифы</a><a href="#faq">Вопросы</a>
+    <a href="#demo">Демотест</a><a href="#courses">Разделы</a><a href="#bot">Режимы</a><a href="#calc">Калькулятор</a><a href="#plans">Тарифы</a><a href="#faq">Вопросы</a>
   </nav>
   <div class="tools">
+    <a class="word-tool" data-word href="https://nagedi.github.io/dvazhdy-dva/word/?from=prof" aria-label="Проверить и перевести Word"><span class="word-mark" aria-hidden="true">W</span><span class="word-name">Переводчик</span></a>
     <div class="language" role="group" aria-label="Язык сайта"><button type="button" data-lang="ru" lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="uz" lang="uz" aria-pressed="false">UZ</button></div>
     <button class="icon-btn" id="themeBtn" aria-label="Включить светлую тему">
       <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -47,23 +42,33 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
 </header>
 
 <main>
-<section id="hero">
-  <div class="hero-photo" aria-hidden="true"><img src="img/quarry-pit.jpg" alt=""></div>
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="eyebrow">Для инженеров и технических специалистов Узбекистана</p>
-      <h1>Подготовка к <em>KPI-тестированию</em></h1>
-      <p class="lead">210 вопросов на русском и узбекском: серии с разбором, работа над ошибками и пробный экзамен прямо в Telegram.</p>
-      <div class="actions">
-        <a class="tg" data-bot href="#bot" target="_blank" rel="noopener noreferrer">Открыть бота <span aria-hidden="true">→</span></a>
-        <a class="ghost" href="#courses">Что внутри</a>
-      </div>
-      <a class="word-in" href="https://nagedi.github.io/dvazhdy-dva/word/?from=prof"><span class="word-logo" aria-hidden="true">W</span><span class="word-txt"><span lang="ru">Проверить и перевести Word<small>EN · RU · UZ &nbsp; / &nbsp; Три варианта письма</small></span><span lang="uz">Word hujjatini tekshirish va tarjima qilish<small>EN · RU · UZ &nbsp; / &nbsp; Uch xil yozuv</small></span></span><span aria-hidden="true">→</span></a>
-      <p class="note" data-preview-only>Тестовая версия · Оплата отключена</p>
-    </div>
-
+<section id="hero"><div id="stage">
+<div id="film" aria-hidden="true"><picture><source media="(max-width:780px)" type="image/webp" srcset="img/open-mobile.webp"><source type="image/webp" srcset="img/open.webp"><img id="opening" src="film/01-001.jpg" alt="" width="1440" height="810" fetchpriority="high" decoding="async"></picture></div><div class="shade"></div>
+<div class="storyCopy"><article ><div class="place"><i>01</i> <span>Кальмакыр · Алмалык</span></div><h1>Путь меди</h1><p>Проследите путь руды от карьера до плавки и проверьте себя в тренажёре KPI.</p><div class="filmActions"><a href="#demo">Пройти демотест <span>↗</span></a><button id="play"><i>▶</i><span>Запустить показ</span></button></div></article>
+<article inert><div class="place"><i>02</i> <span>Открытые горные работы</span></div><h2>Добыча руды</h2><p>На уступе Кальмакыра экскаватор грузит медно-молибденовую руду в самосвал. Следующая остановка — обогатительная фабрика.</p><div class="views replay"><button type="button" id="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span class="repeat-label">Повторить погрузку</span><span class="still-label">Погрузка</span></button><button type="button" id="departure"><span>Выезд БелАЗа</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></article>
+<article inert><div class="moment"><div class="place"><i>03</i> <span>Крупное дробление</span></div><h2 class="near">Щековая дробилка</h2><h2 class="far">Разгрузка</h2><p class="near">На входе куски руды до 320 мм. Подвижная щека прижимает руду к неподвижной. Куски раскалываются и падают на ленту. На выходе — до 160 мм.</p><p class="far">Осколки размером до 160 мм падают на ленту. Дальше руда проходит среднее и мелкое дробление.</p></div><div class="moment"><div class="place"><i>03</i> <span>После среднего и мелкого дробления</span></div><h2 class="near">Грохочение</h2><h2 class="far">Под ситом</h2><p class="near">Крупные куски остаются на вибрирующем сите и возвращаются на дробление. В мельницу поступает фракция 6–20 мм.</p><p class="far">Зёрна размером 6–20 мм проходят через сито и падают на ленту, которая подаёт их в мельницу.</p></div><div role="group" aria-label="План камеры" class="views"><button type="button" data-view="jaw">Щёки</button><button type="button" data-view="belt">Лента</button><button type="button" data-view="mesh">Сито</button><button type="button" data-view="grains">6–20 мм</button></div></article>
+<article inert class="mill-views"><div class="moment"><div class="place"><i>04</i> <span>Питание мельницы · 6–20 мм</span></div><h2>Шаровая мельница</h2><p>Крышка, цапфа и опора расходятся вдоль оси барабана. Так можно рассмотреть каждый узел мельницы.</p></div><div class="moment"><div class="place"><i>04</i> <span>В барабане · замедлено в 4 раза</span></div><h2>Мокрый помол</h2><p>Вместе с рудой крупностью 6–20 мм в барабан подают воду. Стальные шары дробят и истирают зёрна. Смесь воды с измельчённой рудой называют пульпой.</p></div><div class="moment"><div class="place"><i>04</i> <span>Разгрузочная решётка</span></div><h2>За решёткой</h2><p>Шары остаются в барабане. Через щели проходит пульпа. Лопасти поднимают её к разгрузочной цапфе.</p></div><div class="moment"><div class="place"><i>04</i> <span>Разгрузочная цапфа</span></div><h2>Выход пульпы</h2><p>Из цапфы пульпа стекает в приёмный зумпф. Отсюда насос подаёт её в гидроциклон.</p></div><div role="group" aria-label="План камеры" class="views"><button type="button" data-view="mill">Разборка</button><button type="button" data-view="grind">Помол</button><button type="button" data-view="grate">Решётка</button><button type="button" data-view="outlet">Выход</button></div></article>
+<article inert><div class="moment"><div class="place"><i>05</i> <span>Классификация</span></div><h2>Гидроциклон</h2><p>Насос подаёт пульпу под давлением по касательной к стенке. Поток закручивается вокруг оси гидроциклона.</p></div><div class="moment"><div class="place"><i>05</i> <span>Внутри гидроциклона</span></div><h2 class="near">Два вихря</h2><h2 class="far">Слив и пески</h2><p class="near">Вдоль стенки пульпа несёт крупные частицы вниз. Ближе к воздушному ядру вода с мелкими частицами поднимается к сливу.</p><p class="far">Мелкие частицы с водой уходят через верхний патрубок на флотацию. Пески из нижнего отверстия возвращаются в мельницу.</p></div><div role="group" aria-label="План камеры" class="views"><button type="button" data-view="feed">Вход</button><button type="button" data-view="vortex">Вихрь</button><button type="button" data-view="rise">Слив</button></div></article>
+<article inert><div class="moment"><div class="place"><i>06</i> <span>Пульпа · Увеличенный вид</span></div><h2>Флотация</h2><p>Реагенты меняют свойства поверхности минералов. Частицы медных минералов прилипают к пузырькам воздуха и поднимаются вместе с ними.</p></div><div class="moment"><div class="place"><i>06</i> <span>Флотационная машина</span></div><h2 class="near">Слой пены</h2><h2 class="far">Перелив пены</h2><p class="near">Пузырьки с частицами медных минералов образуют пену. Часть пузырьков лопается, а пена движется к бортам камеры.</p><p class="far">Пена переливается через порог в кольцевой жёлоб. После перечисток медный концентрат сгущают и фильтруют.</p></div><div role="group" aria-label="План камеры" class="views"><button type="button" data-view="pulp">Пульпа</button><button type="button" data-view="foam">Пена</button><button type="button" data-view="overflow">Жёлоб</button></div></article>
+<article inert><div class="place"><i>07</i> <span>Медеплавильный завод</span></div><h2>Плавка меди</h2><p>Концентрат поступает на плавку. После конвертирования и огневого рафинирования медь разливают в анодные формы.</p></article>
+<article inert><div class="place"><i>08</i> <span>Учебный расчёт</span></div><h2>Результат KPI</h2><p>K1 — план, K2 — качество, K3 — охрана труда. Измените план и сравните среднее трёх показателей. Формула условная.</p><div class="indexCtl"><label for="planDemo">Выполнение плана</label><output id="planValue">100%</output><input type="range" min="0" max="120" value="100" id="planDemo"></div><div class="filmActions"><a href="#calc">Калькулятор <span>↗</span></a><a href="#demo">К тесту <span>↓</span></a></div></article></div><div class="indexTag" aria-hidden="true"><small>Индекс KPI</small><strong>100%</strong></div>
+<div class="rail"><div class="steps" role="group" aria-label="Этапы"><button aria-label="Карьер"><i>01</i><span>Карьер</span></button><button aria-label="Добыча"><i>02</i><span>Добыча</span></button><button aria-label="Дробление"><i>03</i><span>Дробление</span></button><button aria-label="Мельница"><i>04</i><span>Мельница</span></button><button aria-label="Гидроциклон"><i>05</i><span>Гидроциклон</span></button><button aria-label="Флотация"><i>06</i><span>Флотация</span></button><button aria-label="Плавка"><i>07</i><span>Плавка</span></button><button aria-label="Итог KPI"><i>08</i><span>Итог KPI</span></button></div>
+<button id="advance"><span>Прокрутите вниз</span><i>↓</i></button></div>
+<button type="button" id="focus" aria-label="Скрыть текст" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg><span>Скрыть текст</span></button>
+<button id="drift" type="button" aria-label="Остановить движение" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-glyph" d="M8 5v14M16 5v14"/><path class="play-glyph" d="M10 8.5v7l5.5-3.5Z"/><path class="loop-glyph" d="M19.4 7.2a8.8 8.8 0 1 0 1.3 7M19.4 3.3v4.2h-4.2"/></svg></button>
+<button id="pause" hidden><i>Ⅱ</i> <span>Пауза</span></button>
+<div id="offlineNotice" role="status" hidden></div>
+</div></section>
+<section id="demo"><div class="wrap hero-grid">
+<div class="rv"><p class="eyebrow">ПрофНавигатор</p>
+<h2>Подготовка к <em>KPI-тестированию</em></h2>
+<p class="lead">Пять вопросов из тренажёра. После каждого ответа вы увидите разбор.</p>
+<div class="actions"><a class="tg" data-bot href="#bot" target="_blank" rel="noopener noreferrer">Открыть бота <span aria-hidden="true">→</span></a><a class="ghost" href="#courses">Что внутри</a></div>
+<a class="word-in" data-word href="https://nagedi.github.io/dvazhdy-dva/word/?from=prof"><span class="word-mark" aria-hidden="true">W</span><span class="word-txt"><span>Проверить и перевести Word</span><small>EN · RU · UZ</small></span></a>
+<p class="note" data-preview-only>Тестовая версия · Оплата отключена</p>
+</div>
     <div id="quiz" class="quiz" aria-labelledby="quiz-title">
-      <div class="quiz-head"><img src="img/monogram.svg" alt=""><span id="quiz-title">Демотест: 5 настоящих вопросов</span><span id="qNum" class="count">1 / 5</span></div>
+      <div class="quiz-head"><img src="img/monogram.svg" alt=""><span id="quiz-title">Демотест: 5 вопросов из банка</span><span id="qNum" class="count">1 / 5</span></div>
       <div class="segments" id="qSeg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div id="qBody">
         <p class="q" id="qText" aria-live="polite"></p>
@@ -80,7 +85,6 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
     </div>
   </div>
 </section>
-
 <section id="courses">
   <div class="wrap split">
     <div class="rv">
@@ -102,6 +106,19 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
   </div>
 </section>
 
+<div id="quarry">
+  <figure class="pb-frame">
+    <picture>
+      <source type="image/webp" media="(max-width: 600px)" srcset="img/quarry-864.webp">
+      <source type="image/webp" sizes="(min-width: 1428px) 1400px, calc(100vw - 28px)" srcset="img/quarry-864.webp 864w, img/quarry-1440.webp 1440w, img/quarry-2000.webp 2000w">
+      <img src="img/quarry-pit.jpg" alt="Карьер АГМК: открытые горные работы" width="2000" height="1127" decoding="async" loading="lazy" fetchpriority="low">
+    </picture>
+    <p class="pb-title">Открытые горные работы</p>
+    <figcaption>Фото: АГМК · agmk.uz</figcaption>
+  </figure>
+</div>
+
+<div class="wrap sources"><details><summary>Источники и модель</summary><p>Учебная модель по мотивам производства АГМК. Рельеф, техника и крупность руды показаны условно. В гидроциклоне пульпа сделана прозрачнее, чтобы были видны оба потока. Частицы здесь и на флотации увеличены.</p><p><a href="https://www.metso.com/insights/blog/mining-and-metals/converting-a-ball-mill-from-overflow-to-grate-discharge/" target="_blank" rel="noopener">Metso · Разгрузка мельницы</a> · <a href="https://wiredspace.wits.ac.za/server/api/core/bitstreams/58615633-06fe-40d1-885c-1d96907a896d/content#page=123" target="_blank" rel="noopener">Wits · Движение загрузки</a> · <a href="https://www.global.weir/newsroom/global-news/what-is-a-hydrocyclone-used-for-and-how-does-it-work/" target="_blank" rel="noopener">Weir · Гидроциклон</a> · <a href="https://www.mdpi.com/2311-5521/6/10/364" target="_blank" rel="noopener">Fluids · Воздушное ядро</a> · <a href="https://belaz.ca/uploads/userfiles/files/Data_Sheets_EN/BELAZ-75131_EN.pdf#page=2" target="_blank" rel="noopener">БелАЗ‑75131 · Схема</a> · <a href="https://www.mybelaz.ru/produkt/belaz/dumptrucks/7513/belaz-75131/" target="_blank" rel="noopener">БелАЗ‑75131 · Фото</a> · <a href="https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf#page=112" target="_blank" rel="noopener">Metso · Флотация</a> · <a href="https://fls.com/en/innovation/recovery-optimisation/conventional-flotation" target="_blank" rel="noopener">FLS</a> · <a href="https://stories.uq.edu.au/smi/2022/increasing-energy-efficiencies-in-mineral-processing-operations/index.html" target="_blank" rel="noopener">University of Queensland</a> · <a href="https://www.mdpi.com/2075-163X/11/8/864" target="_blank" rel="noopener">Minerals · Сбор пены</a> · <a href="https://www.metso.com/globalassets/insights/case-studies/mining-and-metals/nordberg-c-application-guide-3795_lowres.pdf#page=4" target="_blank" rel="noopener">Metso · Щековые дробилки</a></p><p>agmk.uz · <a href="https://agmk.uz/ru/mining/rudoupravlenie-kalmakyr" target="_blank" rel="noopener">Рудник</a> · <a href="https://agmk.uz/ru/complex/copper-concentrator-plant-2" target="_blank" rel="noopener">Фабрика</a> · <a href="https://agmk.uz/ru/metallurgija/copper-smelter" target="_blank" rel="noopener">Завод</a></p></details></div>
 <section id="bot" class="band">
   <div class="wrap modes">
     <div class="rv">
@@ -114,7 +131,7 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
         <button type="button" role="tab" aria-selected="false" data-screen="prog"><b>Прогресс</b><span>Сколько освоено в каждом разделе и результат последнего экзамена.</span></button>
       </div>
     </div>
-    <figure class="phone rv">
+    <figure class="phone">
       <div class="chat">
         <div class="chat-head"><img src="img/monogram.svg" alt=""><span>ПрофНавигатор</span></div>
         <div id="screen" aria-live="polite"></div>
@@ -126,9 +143,9 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
 
 <section id="calc">
   <div class="wrap">
-    <h2 class="rv">Учебный пример расчёта надбавки</h2>
+    <h2>Учебный пример расчёта надбавки</h2>
     <p class="sub rv">Условная формула умножает оклад, базу и среднее трёх показателей. Правила расчёта надбавки уточняйте у работодателя. Введённые данные остаются на устройстве.</p>
-    <div class="calc rv">
+    <div class="calc">
       <div class="calc-form">
         <label for="sal">Оклад, сум</label>
         <input type="number" id="sal" value="10000000" min="0" step="100000">
@@ -142,9 +159,19 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
         <input type="range" id="k3" min="0" max="120" value="100">
       </div>
       <div class="calc-result" aria-live="polite">
-        <p class="note">Итого</p>
+        <div class="calc-summary">
+          <div class="amount">
+            <p class="note">Итого</p>
         <p class="total"><span id="rT">0</span> <small>UZS</small></p>
-        <div class="stack" aria-hidden="true"><i id="barSal"></i><i id="barBonus"></i></div>
+          </div>
+          <svg class="kpi-dial" aria-hidden="true" viewBox="0 0 112 100" fill="none">
+            <path d="M24.18 87.82A45 45 0 1 1 87.82 87.82" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>
+            <path id="kpiArc" d="M24.18 87.82A45 45 0 1 1 87.82 87.82" stroke="var(--amb)" pathLength="120" stroke-dasharray="120 120" stroke-width="7" stroke-linecap="round"/>
+            <path d="M93 56h16" stroke="var(--cathode)" stroke-width="2.7" stroke-linecap="round"/>
+            <g fill="var(--ink)" text-anchor="middle"><text x="56" y="48" font-size="13.8" font-weight="500">KPI</text><text id="dialReadout" x="56" y="71" font-size="21.5" font-weight="650"></text></g>
+          </svg>
+          <div class="stack" aria-hidden="true"><i id="barSal"></i><i id="barBonus"></i></div>
+        </div>
         <dl>
           <div><dt class="k-sal">Оклад</dt><dd id="rS">0</dd></div>
           <div><dt class="k-bonus">Надбавка</dt><dd id="rB">0</dd></div>
@@ -158,7 +185,7 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
 
 <section id="plans" class="band">
   <div class="wrap">
-    <h2 class="rv">Выберите срок подписки</h2>
+    <h2>Выберите срок подписки</h2>
     <p class="sub rv">Во всех тарифах доступны тренировки, пробный экзамен и разбор ошибок в Telegram-боте.</p>
     <ul class="plan-list" data-plan-list></ul>
     <p class="note" data-preview-only>Предпросмотр. Приём платежей ещё не подключён.</p>
@@ -168,7 +195,7 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
 
 <section id="faq">
   <div class="wrap split">
-    <h2 class="rv">Частые вопросы</h2>
+    <h2>Частые вопросы</h2>
     <div class="rv">
       <details><summary>Как начать заниматься?</summary><p data-preview-only>Сейчас идёт бесплатное тестирование: откройте бота по кнопке на этой странице и нажмите «Начать». Оплата пока отключена.</p><p data-live-only hidden>Выберите тариф и оплатите подписку через Click. Затем откройте бота по ссылке из заказа, чтобы получить доступ.</p></details>
       <details><summary>Это настоящие вопросы теста?</summary><p>Бот тренирует по темам KPI-тестирования. Варианты ответов составлены нами, в настоящем тесте они могут отличаться.</p></details>
@@ -194,6 +221,7 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
     <div><a href="offer.html">Публичная оферта</a> · <a href="privacy.html">Политика конфиденциальности</a></div>
     <small>Фото: <a href="https://agmk.uz" target="_blank" rel="noopener noreferrer">АГМК · agmk.uz</a></small>
   </div>
+  <p class="maker"><span>Нужен похожий инструмент для вашей организации?</span> <a href="https://nagedi.github.io/dvazhdy-dva/#services" rel="noreferrer">Заказать отчёт Excel или Telegram-бота</a></p>
   <div class="seller-line" hidden>
     <div><strong>Исполнитель</strong> · <span data-seller="name"></span> · <span data-seller="status"></span> · <span data-seller="taxId"></span> · <span data-seller="address"></span></div>
     <div><strong>Поддержка</strong> · <span data-seller="email"></span> · <span data-seller="phone"></span> · <span data-seller="telegram"></span></div>
@@ -226,7 +254,16 @@ html[lang^="uz"] #hero .word-in [lang="ru"], html:not([lang^="uz"]) #hero .word-
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script src="uz.js"></script>
+<script>Object.assign(uz,{"Карьер": "Karyer", "Добыча": "Qazish", "Обогащение": "Boyitish", "Плавка": "Eritish", "Итог KPI": "KPI natijasi", "Пройти демотест": "Demo testni yechish", "Прокрутите вниз": "Pastga aylantiring", "Этапы": "Bosqichlar", "Далее": "Keyingi", "Модель производства": "Ishlab chiqarish modeli", "Выполнение плана": "Reja bajarilishi", "Проверить себя": "Bilimni sinash", "Пять вопросов из тренажёра. После каждого ответа вы увидите разбор.": "Trenajyordan beshta savol. Har bir javobdan soʻng tushuntirish beriladi.", "Источники и модель": "Manbalar va model", "Карьер, техника и цеха воссозданы в Blender по открытым материалам. Рельеф и размеры оборудования приблизительные.": "Kon, texnika va sexlar ochiq manbalar asosida Blender dasturida modellashtirilgan. Relyef va uskunalar oʻlchamlari taxminiy.", "Рудник": "Kon", "Фабрика": "Fabrika", "Завод": "Zavod", "К тесту": "Testga", "Запустить показ": "Namoyishni boshlash", "Пауза": "Pauza", "Повторить": "Takrorlash", "В начало": "Boshiga", "От карьера до меди": "Kondan misgacha", "Посмотреть маршрут": "Yoʻlni koʻrish", "Демотест": "Demo test", "Путь меди": "Mis yoʻli", "Кальмакыр · Алмалык": "Qalmoqqir · Olmaliq", "Проследите путь руды от карьера до плавки и проверьте себя в тренажёре KPI.": "Rudaning kondan eritishgacha boʻlgan yoʻlini kuzating va KPI trenajyorida bilimingizni sinang.", "Открытые горные работы": "Ochiq kon ishlari", "На уступе Кальмакыра экскаватор грузит медно-молибденовую руду в самосвал. Следующая остановка — обогатительная фабрика.": "Qalmoqqir koni pogʻonasida ekskavator mis-molibden rudasini avtosamosvalga yuklaydi. Keyingi manzil boyitish fabrikasi.", "Добыча руды": "Rudani qazish", "Медная обогатительная фабрика": "Mis boyitish fabrikasi", "Дробилки и мельницы измельчают руду. При флотации пузырьки воздуха выносят частицы ценных минералов на поверхность.": "Maydalagich va tegirmonlar rudani maydalaydi. Flotatsiya vaqtida havo pufakchalari qimmatli mineral zarralarini yuzaga olib chiqadi.", "От руды к концентрату": "Rudadan konsentratgacha", "Медеплавильный завод": "Mis eritish zavodi", "Концентрат поступает на плавку. После конвертирования и огневого рафинирования медь разливают в анодные формы.": "Konsentrat eritishga yuboriladi. Konvertorlash va olovda tozalashdan soʻng mis anod qoliplariga quyiladi.", "Плавка меди": "Mis eritish", "Учебный расчёт": "Oʻquv hisobi", "K1 — план, K2 — качество, K3 — охрана труда. Измените план и сравните среднее трёх показателей. Формула условная.": "K1 — reja, K2 — sifat, K3 — mehnat muhofazasi. Rejani oʻzgartirib, uchta koʻrsatkichning oʻrtacha qiymatini solishtiring. Formula shartli.", "Результат KPI": "KPI natijasi"})</script>
+<script>Object.assign(uz,{"Дробление": "Maydalash", "Мельница": "Tegirmon", "Гидроциклон": "Gidrosiklon", "Флотация": "Flotatsiya", "Крупное дробление": "Yirik maydalash", "Щековая дробилка": "Jagʻli maydalagich", "На входе куски руды до 320 мм. Подвижная щека прижимает их к неподвижной. На выходе остаются куски до 160 мм.": "Kirishda ruda boʻlaklari 320 mm gacha. Harakatlanuvchi jagʻ ularni qoʻzgʻalmas jagʻga siqadi. Chiqishda boʻlaklar 160 mm gacha boʻladi.", "После среднего и мелкого дробления": "Oʻrta va mayda maydalashdan soʻng", "Грохочение": "Gʻalvirlash", "После дополнительных стадий дробления руда проходит через сита. В мельницу поступает фракция 6–20 мм. Куски крупнее 20 мм дробят повторно.": "Qoʻshimcha maydalashdan keyin ruda gʻalvirlanadi. Tegirmonga 6–20 mm li fraksiya beriladi. 20 mm dan yirik boʻlaklar qayta maydalanadi.", "Питание мельницы · 6–20 мм": "Tegirmon ozuqasi · 6–20 mm", "Шаровая мельница": "Sharli tegirmon", "Крышка, цапфа и опора расходятся вдоль оси барабана. Так можно рассмотреть каждый узел мельницы.": "Qopqoq, sapfa va tayanch baraban oʻqi boʻylab ajraladi. Har bir uzelni alohida koʻrish mumkin.", "В барабане · замедлено в 4 раза": "Baraban ichida · 4 marta sekin", "Измельчение": "Yanchish", "Вместе с рудой крупностью 6–20 мм в барабан подают воду. Стальные шары дробят и истирают зёрна. Смесь воды с измельчённой рудой называют пульпой.": "Barabanga 6–20 mm li ruda bilan birga suv beriladi. Poʻlat sharlar donalarni maydalab, ezadi. Suv va yanchilgan ruda aralashmasi pulpa deyiladi.", "Классификация": "Tasniflash", "Насос подаёт пульпу под давлением по касательной к стенке. Поток закручивается вокруг оси гидроциклона.": "Nasos boʻtanani bosim ostida devorga urinma yoʻnalishda uzatadi. Oqim gidrosiklon oʻqi atrofida aylanadi.", "Внутри гидроциклона": "Gidrosiklon ichida", "Два вихря": "Ikki girdob", "Пульпа · Увеличенный вид": "Boʻtana · Kattalashtirilgan koʻrinish", "Реагенты меняют свойства поверхности минералов. Частицы медных минералов прилипают к пузырькам воздуха и поднимаются вместе с ними.": "Reagentlar minerallar sirtining xossalarini oʻzgartiradi. Mis minerallari zarrachalari havo pufakchalariga yopishib, ular bilan yuqoriga koʻtariladi.", "Флотационная машина": "Flotatsiya mashinasi", "Слой пены": "Koʻpik qatlami", "Пену с частицами минералов собирают с поверхности. После перечисток концентрат сгущают и фильтруют перед отправкой на завод.": "Mineral zarralari tutgan koʻpik yuzadan yigʻiladi. Qayta tozalashdan soʻng konsentrat quyultiriladi, filtrlanadi va zavodga yuboriladi.", "Скрыть текст": "Matnni yashirish", "Вернуть текст": "Matnni koʻrsatish", "Weir · Гидроциклон": "Weir · Gidrosiklon", "Metso · Флотация": "Metso · Flotatsiya"})</script>
+<script>Object.assign(uz,{"План камеры": "Koʻrish nuqtasi", "Остановить движение": "Harakatni toʻxtatish", "Возобновить движение": "Harakatni davom ettirish", "Повторить погрузку": "Yuklashni takrorlash", "Выезд БелАЗа": "BelAZ yoʻlda", "Погрузка": "Yuklash", "Щёки": "Jagʻlar", "Лента": "Tasma", "Сито": "Gʻalvir", "6–20 мм": "6–20 mm", "Пульпа": "Boʻtana", "Пена": "Koʻpik", "Жёлоб": "Nov", "Перелив пены": "Koʻpikning oqib tushishi", "Под ситом": "Gʻalvir ostida", "Разгрузка": "Boʻshatish", "Пузырьки с частицами медных минералов образуют пену. Часть пузырьков лопается, а пена движется к бортам камеры.": "Mis minerallari zarralarini olib chiqqan pufakchalar koʻpik hosil qiladi. Ayrim pufakchalar yoriladi, koʻpik esa kamera chetiga siljiydi.", "Пена переливается через порог в кольцевой жёлоб. После перечисток медный концентрат сгущают и фильтруют.": "Koʻpik ostonadan oshib, halqasimon novga oqib tushadi. Qayta tozalashdan keyin mis konsentrati quyultiriladi va filtrlanadi.", "Крупные куски остаются на вибрирующем сите и возвращаются на дробление. В мельницу поступает фракция 6–20 мм.": "Yirik boʻlaklar tebranuvchi gʻalvirda qoladi va yana maydalashga yuboriladi. Tegirmonga 6–20 mm li fraksiya tushadi.", "Зёрна размером 6–20 мм проходят через сито и падают на ленту, которая подаёт их в мельницу.": "Gʻalvir ostidagi tasmaga 6–20 mm li donalar tushadi. Tasma ularni tegirmonga yetkazadi.", "На входе куски руды до 320 мм. Подвижная щека прижимает руду к неподвижной. Куски раскалываются и падают на ленту. На выходе — до 160 мм.": "Kirishdagi ruda boʻlaklari 320 mm gacha. Harakatlanuvchi jagʻ rudani qoʻzgʻalmas jagʻga bosadi. Parchalar tasmaga tushadi. Chiqishda oʻlcham 160 mm gacha.", "Осколки размером до 160 мм падают на ленту. Дальше руда проходит среднее и мелкое дробление.": "160 mm gacha boʻlgan boʻlaklar tasmaga tushadi. Keyin ruda oʻrta va mayda maydalash bosqichlaridan oʻtadi.", "Minerals · Сбор пены": "Minerals · Koʻpikni yigʻish", "Metso · Щековые дробилки": "Metso · Jagʻli maydalagichlar"})</script>
+<script>Object.assign(uz,{"За решёткой":"Panjara ortida","Разгрузочная решётка":"Boʻshatish panjarasi","Шары остаются в барабане. Через щели проходит пульпа. Лопасти поднимают её к разгрузочной цапфе.":"Sharlar barabanda qoladi. Pulpa panjara tirqishlaridan oʻtadi. Kuraklar uni boʻshatish sapfasiga koʻtaradi.","Разгрузочная цапфа":"Boʻshatish sapfasi","Из цапфы пульпа стекает в приёмный зумпф. Отсюда насос подаёт её в гидроциклон.":"Pulpa sapfadan qabul zumfiga oqadi. Nasos uni shu yerdan gidrosiklonga uzatadi.","Помол":"Yanchish","Решётка":"Panjara","Выход":"Chiqish","Слив и пески":"Quyilma va qum","Metso · Разгрузка мельницы":"Metso · Tegirmonni boʻshatish","Разборка":"Qismlar","Мокрый помол":"Hoʻl yanchish","Wits · Движение загрузки":"Wits · Yukning harakati","Вход": "Kirish", "Вихрь": "Girdob", "Слив": "Quyilma", "Выход пульпы": "Pulpa chiqishi", "Вдоль стенки пульпа несёт крупные частицы вниз. Ближе к воздушному ядру вода с мелкими частицами поднимается к сливу.": "Devor boʻylab oqayotgan pulpa yirik zarralarni pastga olib tushadi. Havo yadrosi yaqinida suv mayda zarralar bilan yuqoriga koʻtariladi.", "Мелкие частицы с водой уходят через верхний патрубок на флотацию. Пески из нижнего отверстия возвращаются в мельницу.": "Suv va mayda zarralar yuqori quvur orqali flotatsiyaga oʻtadi. Pastki teshikdan chiqqan qumlar tegirmonga qaytadi.", "Учебная модель по мотивам производства АГМК. Рельеф, техника и крупность руды показаны условно. В гидроциклоне пульпа сделана прозрачнее, чтобы были видны оба потока. Частицы здесь и на флотации увеличены.": "OKMK ishlab chiqarishi asosidagi oʻquv modeli. Relyef, texnika va ruda oʻlchamlari shartli. Gidrosiklondagi ikkala oqimni koʻrsatish uchun pulpa shaffofroq tasvirlangan. Bu yerda va flotatsiyada zarralar kattalashtirilgan.", "Fluids · Воздушное ядро": "Fluids · Havo yadrosi", "БелАЗ‑75131 · Схема": "BelAZ‑75131 · Chizma", "БелАЗ‑75131 · Фото": "BelAZ‑75131 · Surat"})</script>
 <script src="app.js"></script>
 <script src="subscription.js"></script>
+
+<script src="network.js"></script>
+<script src="sequence.js"></script>
+<script src="story.js"></script>
+<script src="sections.js"></script>
 </body>
 </html>

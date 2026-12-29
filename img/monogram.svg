@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
 <defs>
- <linearGradient id="ore" x2=".85" y2=".9"><stop stop-color="#ffdfaa"/><stop offset="1" stop-color="#f29a4b"/></linearGradient>
+ <linearGradient id="ore" x2=".85" y2=".9"><stop stop-color="#d9f0e4"/><stop offset="1" stop-color="#88ae9d"/></linearGradient>
 </defs>
-<rect width="100" height="100" rx="18" fill="#101a24"/>
+<rect width="100" height="100" rx="18" fill="#0d2227"/>
 <g transform="translate(3 3) scale(.94)">
 <path fill="url(#ore)" d="M14 81V31L50 13 86 31 72 38 50 27 27 38V74Z"/>
-<path fill="#fff0d8" d="M34 71V42L50 34 66 42 54 48 50 46 46 48V65Z"/>
-<path fill="#f5ae67" d="M73 45 86 38V81L73 74Z"/>
-<path fill="#bc713d" d="M54 55 66 49V71L54 65Z"/>
+<path fill="#ecebe4" d="M34 71V42L50 34 66 42 54 48 50 46 46 48V65Z"/>
+<path fill="#a6c9b8" d="M73 45 86 38V81L73 74Z"/>
+<path fill="#5a8774" d="M54 55 66 49V71L54 65Z"/>
 </g></svg>

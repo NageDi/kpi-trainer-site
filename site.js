@@ -26,7 +26,12 @@ const Site = {
         const price = document.createElement('strong');
         price.textContent = this.price(plan);
         const cards = list.closest('#plans');
-        item.append(this.planLabel(plan) + (cards ? '' : ' · '), price);
+        if (cards) {
+          const term = document.createElement('div');
+          term.className = 'term';
+          term.textContent = this.planLabel(plan);
+          item.append(term, price);
+        } else item.append(this.planLabel(plan) + ' · ', price);
         if (cards) {
           const base = SITE_CONFIG.PLANS['1m'];
           const saving = base.amount * plan.days / base.days - plan.amount;

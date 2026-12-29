@@ -34,6 +34,13 @@ function setTheme(next) {
   root.dataset.theme = next;
   $('#themeBtn').setAttribute('aria-label', tr(next === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'));
   store.set('agmk-theme', next);
+  // При открытии локальной копии язык и тема хранятся отдельно от сайта.
+  $$('a[data-word]').forEach(link => {
+    const target = new URL(link.href);
+    target.searchParams.set('lang', language);
+    target.searchParams.set('theme', next);
+    link.href = target.href;
+  });
 }
 $('#themeBtn').addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark'));
 
@@ -106,8 +113,14 @@ function renderQuiz() {
 }
 function nextQuestion() { answer = null; order = shuffle([0, 1, 2, 3]); renderQuiz(); }
 function startQuiz() { index = 0; results = []; nextQuestion(); }
-$('#qNext').addEventListener('click', () => { index++; nextQuestion(); });
-$('#qAgain').addEventListener('click', startQuiz);
+// Нажатая кнопка исчезает. Без переноса фокус уходит в начало страницы.
+function focusQuiz() {
+  const target = $('#qBody').hidden ? $('#qRes') : $('#qText');
+  target.tabIndex = -1;
+  target.focus({preventScroll: true});
+}
+$('#qNext').addEventListener('click', () => { index++; nextQuestion(); focusQuiz(); });
+$('#qAgain').addEventListener('click', () => { startQuiz(); focusQuiz(); });
 
 /* Экраны бота: повторяют оформление настоящих сообщений */
 const bar = (done, total, width) => { const n = Math.floor(done * width / total); return '▰'.repeat(n) + '▱'.repeat(width - n); };
@@ -189,8 +202,16 @@ function calc() {
   $('#rS').textContent = fmt.format(Math.round(salary));
   $('#rB').textContent = fmt.format(Math.round(bonus));
   $('#rT').textContent = fmt.format(Math.round(total));
-  $('#barSal').style.width = (total ? salary / total * 100 : 0) + '%';
-  $('#barBonus').style.width = (total ? bonus / total * 100 : 0) + '%';
+  // Numbers remain synchronous. Only the chart interpolates between inputs.
+  $('#dialReadout').textContent = $('#rK').textContent;
+  $('#kpiArc').style.strokeDashoffset = String(Math.max(0, 120 - idx * 100));
+  $('#barSal').style.transform = 'scaleX(' + (total ? salary / total : 0) + ')';
+  $('#barBonus').style.transform = 'scaleX(' + (total ? bonus / total : 0) + ')';
+  for (const input of $$('.calc input[type=range]')) {
+    input.style.setProperty('--level', (100 * input.valueAsNumber / Number(input.max)) + '%');
+  }
+  const n = $('#rT').textContent.replace(/\D/g, '').length;
+  $('#rT').parentElement.dataset.length = n > 11 ? 'long' : n > 9 ? 'medium' : 'usual';
 }
 ['#sal', '#base', '#k1', '#k2', '#k3'].forEach(id => $(id).addEventListener('input', calc));
 

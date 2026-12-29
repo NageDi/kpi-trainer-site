@@ -12,6 +12,8 @@
 #plans .calc-note{margin-top:12px}
 .commercial-footer{overflow-wrap:anywhere}
 .commercial-footer > div{display:grid;gap:6px}
+.commercial-footer .maker{flex-basis:100%;margin:0}
+.commercial-footer .maker a{display:inline-block;padding:11px 0}
 .commercial-footer a,.subscription-dialog a,.legal-document a,.legal-nav a{text-decoration:underline;text-underline-offset:3px}
 .seller-line{color:var(--mut)}
 

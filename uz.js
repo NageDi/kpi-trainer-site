@@ -1,4 +1,6 @@
 const uz = {
+  "Проверить и перевести Word": "Word hujjatini tekshirish va tarjima qilish",
+  "Переводчик": "Tarjimon",
   "Тестовая версия тренажёра на русском и узбекском. Пройдите демотест и откройте Telegram-бота. Оплата отключена.": "Trenajyorning rus va oʻzbek tillaridagi sinov versiyasi. Demo testni yeching va Telegram botini oching. Toʻlov oʻchirilgan.",
   "Тестовая версия · Оплата отключена": "Sinov versiyasi · Toʻlov oʻchirilgan",
   "Проверить оплату": "Toʻlovni tekshirish",
@@ -110,7 +112,7 @@ const uz = {
   "210 вопросов на русском и узбекском: серии с разбором, работа над ошибками и пробный экзамен прямо в Telegram.": "Rus va oʻzbek tillarida 210 ta savol: izohli seriyalar, xatolar ustida ishlash va sinov imtihoni bevosita Telegramda.",
   "Открыть бота": "Botni ochish",
   "Что внутри": "Ichida nima bor",
-  "Демотест: 5 настоящих вопросов": "Demo test: bankdan 5 ta savol",
+  "Демотест: 5 вопросов из банка": "Demo test: bankdan 5 ta savol",
   "Продолжить в боте": "Botda davom etish",
   "Девять разделов, 210 вопросов": "Toʻqqizta boʻlim, 210 ta savol",
   "Учите слабую тему отдельно или берите быструю серию из всех разделов сразу.": "Boʻsh mavzuni alohida oʻrganing yoki barcha boʻlimlardan tezkor seriyani boshlang.",
@@ -131,6 +133,8 @@ const uz = {
   "20 вопросов за 30 минут без подсказок. Порог — 70 %.": "30 daqiqada 20 ta savol, izohsiz. Oʻtish chegarasi — 70 %.",
   "Сколько освоено в каждом разделе и результат последнего экзамена.": "Har bir boʻlimda qancha oʻzlashtirilgani va oxirgi imtihon natijasi.",
   "Пример экрана, цифры условные": "Ekran namunasi, raqamlar shartli",
+  "Нужен похожий инструмент для вашей организации?": "Tashkilotingizga shunga oʻxshash vosita kerakmi?",
+  "Заказать отчёт Excel или Telegram-бота": "Excel hisoboti yoki Telegram-bot buyurtma qilish",
   "Начните с быстрой серии": "Tezkor seriyadan boshlang",
   "Десять вопросов из разных разделов покажут, с какой темы продолжить.": "Turli boʻlimlardan oʻnta savol qaysi mavzudan davom etishni koʻrsatadi.",
   "Это настоящие вопросы теста?": "Bu haqiqiy test savollarimi?",
@@ -151,5 +155,7 @@ const uz = {
   "Разобрать ошибки": "Xatolarni koʻrish",
   "Прогресс по разделам": "Boʻlimlar boʻyicha natijalar",
   "Оклад": "Maosh",
-  "Какова нормальная продолжительность рабочего времени?": "Ish vaqtining normal davomiyligi qancha?"
+  "Какова нормальная продолжительность рабочего времени?": "Ish vaqtining normal davomiyligi qancha?",
+  "Открытые горные работы": "Ochiq kon ishlari",
+  "Фото: АГМК · agmk.uz": "Surat: OKMK · agmk.uz"
 };
